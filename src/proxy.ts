@@ -25,7 +25,7 @@ function resolveHref(locale: string, segments: string[]): string | null {
 
 const WWW_HOST = "www.astrologyforlove.com";
 
-export default function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   // Force non-www → www redirect (308 Permanent)
   const host = request.headers.get("host") ?? request.nextUrl.host;
   if (

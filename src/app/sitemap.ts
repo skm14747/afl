@@ -12,7 +12,9 @@ const SITE = "https://www.astrologyforlove.com";
 type AppHref = Parameters<typeof getPathname>[0]["href"];
 
 function absoluteUrl(locale: Locale, href: AppHref): string {
-  if (href === "/") return SITE;
+  if (href === "/") {
+    return locale === defaultLocale ? SITE : `${SITE}/${locale}`;
+  }
   return new URL(getPathname({ locale, href }), SITE).toString();
 }
 
@@ -31,6 +33,7 @@ function buildRawHreflang(path: string): Record<string, string> {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   const published = locales.filter(
     (locale) => localePublicationStatus[locale] === "published"
   );
@@ -68,8 +71,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       const isDefault = loc === defaultLocale;
       entries.push({
         url: absoluteUrl(loc, route.href),
+        lastModified: now,
         changeFrequency: "weekly" as const,
-        priority: route.priority,
+        priority: isDefault ? route.priority : Math.max(0.3, Number((route.priority - 0.1).toFixed(1))),
         images: isDefault && route.href === "/" ? [ogImageUrl] : undefined,
         alternates: { languages },
       });
@@ -79,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Blog index
   entries.push({
     url: `${SITE}/blog`,
+    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.7,
     alternates: { languages: buildRawHreflang("/blog") },
@@ -88,6 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const postSlug of getAllPostSlugs()) {
     entries.push({
       url: `${SITE}/blog/${postSlug}`,
+      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.6,
       alternates: { languages: buildRawHreflang(`/blog/${postSlug}`) },
@@ -97,6 +103,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Compatibility hub
   entries.push({
     url: `${SITE}/compatibility`,
+    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.8,
     alternates: { languages: buildRawHreflang("/compatibility") },
@@ -105,6 +112,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Editorial guide hub page
   entries.push({
     url: `${SITE}/guides`,
+    lastModified: now,
     changeFrequency: "weekly" as const,
     priority: 0.8,
     alternates: { languages: buildRawHreflang("/guides") },
@@ -114,6 +122,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const guideSlug of getAllGuideSlugs()) {
     entries.push({
       url: `${SITE}/guides/${guideSlug}`,
+      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
       alternates: { languages: buildRawHreflang(`/guides/${guideSlug}`) },
@@ -123,6 +132,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const slug of allPairSlugs()) {
     entries.push({
       url: `${SITE}/compatibility/${slug}`,
+      lastModified: now,
       changeFrequency: "monthly" as const,
       priority: 0.7,
       alternates: { languages: buildRawHreflang(`/compatibility/${slug}`) },
