@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { WetonJodohCalculator } from "./Calculator";
 import { EducationalSections } from "@/components/education/EducationalSections";
 import { wetonJodohEducation, wetonJodohEducationId } from "./education";
@@ -8,8 +8,13 @@ import { getWetonCopy } from "./copy";
 import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 
-export default async function WetonJodohPage() {
-  const locale = await getLocale();
+export default async function WetonJodohPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const copy = getWetonCopy(locale);
 
   return (

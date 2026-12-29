@@ -1,4 +1,4 @@
-import { getLocale } from "next-intl/server";
+import { setRequestLocale } from "next-intl/server";
 import { KundliMatchingCalculator } from "./Calculator";
 import { EducationalSections } from "@/components/education/EducationalSections";
 import { kundliMatchingEducation, kundliMatchingEducationHi } from "./education";
@@ -8,8 +8,13 @@ import { getKundliCopy } from "./copy";
 import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 
-export default async function KundliMatchingPage() {
-  const locale = await getLocale();
+export default async function KundliMatchingPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const copy = getKundliCopy(locale);
 
   return (
