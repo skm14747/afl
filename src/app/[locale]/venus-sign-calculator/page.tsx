@@ -1,11 +1,12 @@
 import { VenusSignCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { venusSignEducation } from "./education";
 
 export default function VenusSignCalculatorPage() {
   return (
-    <VenusSignCalculator
-      educationalContent={<EducationalSections content={venusSignEducation} />}
-    />
+    <>
+      <VenusSignCalculator />
+      <ToolEducationFooter content={venusSignEducation} />
+    </>
   );
 }

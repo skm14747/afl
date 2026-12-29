@@ -146,7 +146,7 @@ function MoonDisc({
 
 /* ── Page Component ── */
 
-export function MoonPhaseSoulmateCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function MoonPhaseSoulmateCalculator() {
   const [dateA, setDateA] = useState("");
   const [dateB, setDateB] = useState("");
   const [resultA, setResultA] = useState<MoonPhaseResult | null>(null);
@@ -176,15 +176,17 @@ export function MoonPhaseSoulmateCalculator({ educationalContent }: { educationa
       subtitle="Lunar Compatibility"
       description="Enter two birth dates to find each person's birth moon phase and see if your moons complete a full moon together — the viral soulmate test, calculated from real astronomy."
       icon={<Moon className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Intro */}
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
-          The Moon Phase Soulmate trend says that if two people&apos;s birth
-          moon phases fit together to make one complete full moon, they are
-          soulmates. This calculator finds the actual astronomical phase of the
-          Moon on each birth date and checks the fit. Everything runs in your
-          browser — no data is stored.
+          After you enter two birth dates, this page names Person A&apos;s moon phase
+          and Person B&apos;s moon phase. The complement rule: phases about 180° apart
+          complete a full moon together. New Moon pairs with Full Moon, Waxing
+          Crescent with Waning Gibbous, First Quarter with Last Quarter, and
+          Waxing Gibbous with Waning Crescent. The calculator scores the exact
+          elongation gap. Everything runs in your browser — no data is stored.
         </p>
       </div>
 
@@ -392,13 +394,12 @@ export function MoonPhaseSoulmateCalculator({ educationalContent }: { educationa
               answer: "A low score means your birth moons sit on the same side of the cycle — kindred phases. It doesn't mean you're incompatible. It means your emotional rhythms are similar rather than complementary. For a deeper look at emotional compatibility, try the Moon Sign Compatibility calculator.",
             },
             {
-              question: "Is this calculator free?",
-              answer: "Yes. Everything runs in your browser using the astronomy-engine library. No data is stored, no signup required.",
+              question: "How is the moon-phase score calculated?",
+              answer: "Each birth date is sampled at noon UTC. The score is 100 times the shorter elongation gap divided by 180. A gap of 157.5° or more is Soulmate Match. Below 67.5° is Kindred Phase, which means similar phases, not a failed relationship.",
             },
           ]}
         />
       </div>
-          {educationalContent}
     </CalculatorShell>
   );
 }

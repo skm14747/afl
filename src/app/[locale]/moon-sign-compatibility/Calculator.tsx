@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { useTranslations } from "next-intl";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
 import { BirthDetailsForm } from "@/components/calculators/BirthDetailsForm";
-import { ResultsSection, InsightBlock, ScoreSummary, RelatedTools, FAQSection, ShareResult } from "@/components/calculators/ResultsSection";
+import { ResultsSection, RelatedTools, FAQSection, ShareResult } from "@/components/calculators/ResultsSection";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
@@ -17,18 +17,34 @@ import {
   type BirthDetails,
   type NatalChart,
 } from "@/lib/astro-engine";
-import { Moon, Heart, MessageCircle, Shield, Sparkles } from "lucide-react";
+import { Moon, Heart } from "lucide-react";
+
+const MAJOR_ASPECTS = [
+  { name: "Conjunction", angle: 0, orb: 8 },
+  { name: "Sextile", angle: 60, orb: 6 },
+  { name: "Square", angle: 90, orb: 7 },
+  { name: "Trine", angle: 120, orb: 8 },
+  { name: "Opposition", angle: 180, orb: 8 },
+] as const;
+
+function moonMoonAspect(lonA: number, lonB: number) {
+  let separation = Math.abs(lonA - lonB);
+  if (separation > 180) separation = 360 - separation;
+  for (const aspect of MAJOR_ASPECTS) {
+    const orb = Math.abs(separation - aspect.angle);
+    if (orb <= aspect.orb) {
+      return { name: aspect.name, orb, separation };
+    }
+  }
+  return { name: "No major aspect", orb: null as number | null, separation };
+}
 
 interface PersonResult {
   chart: NatalChart;
   details: BirthDetails;
 }
 
-export function MoonSignCompatibilityCalculator({
-  educationalContent,
-}: {
-  educationalContent?: React.ReactNode;
-}) {
+export function MoonSignCompatibilityCalculator() {
   const t = useTranslations("moonCompat");
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
@@ -58,6 +74,7 @@ export function MoonSignCompatibilityCalculator({
   const compat = moonA && moonB ? getSignCompatibilityScore(moonA.sign, moonB.sign) : null;
   const interpA = moonA ? MOON_SIGN_INTERPRETATIONS[moonA.sign] : null;
   const interpB = moonB ? MOON_SIGN_INTERPRETATIONS[moonB.sign] : null;
+  const moonAspect = moonA && moonB ? moonMoonAspect(moonA.longitude, moonB.longitude) : null;
 
   return (
     <CalculatorShell
@@ -65,6 +82,7 @@ export function MoonSignCompatibilityCalculator({
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Moon className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -140,6 +158,18 @@ export function MoonSignCompatibilityCalculator({
               </div>
             </div>
 
+            {moonAspect && (
+              <div className="max-w-xl mx-auto text-center mb-8">
+                <p className="text-sm font-medium">
+                  Moon–Moon {moonAspect.name}
+                  {moonAspect.orb !== null ? ` · orb ${moonAspect.orb.toFixed(1)}°` : ""}
+                </p>
+                <p className="text-xs text-[var(--color-muted-fg)] mt-1">
+                  Angular separation {moonAspect.separation.toFixed(1)}° from the two Moon longitudes.
+                </p>
+              </div>
+            )}
+
             {/* Compatibility overview */}
             <CompatibilityScore
               sign1={moonA.sign}
@@ -211,7 +241,6 @@ export function MoonSignCompatibilityCalculator({
           { title: t("relatedBirthChart"), description: t("relatedBirthChartDesc"), href: "/birth-chart-compatibility" },
         ]}
       />
-      {educationalContent}
     </CalculatorShell>
   );
 }

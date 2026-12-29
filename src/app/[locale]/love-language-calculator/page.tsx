@@ -1,11 +1,12 @@
 import { LoveLanguageCalculatorWidget } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { loveLanguageEducation } from "./education";
 
 export default function LoveLanguageCalculatorPage() {
   return (
-    <LoveLanguageCalculatorWidget
-      educationalContent={<EducationalSections content={loveLanguageEducation} />}
-    />
+    <>
+      <LoveLanguageCalculatorWidget />
+      <ToolEducationFooter content={loveLanguageEducation} />
+    </>
   );
 }

@@ -1,11 +1,12 @@
 import { RisingSignCompatibilityCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { risingSignEducation } from "./education";
 
 export default function RisingSignCompatibilityPage() {
   return (
-    <RisingSignCompatibilityCalculator
-      educationalContent={<EducationalSections content={risingSignEducation} />}
-    />
+    <>
+      <RisingSignCompatibilityCalculator />
+      <ToolEducationFooter content={risingSignEducation} />
+    </>
   );
 }

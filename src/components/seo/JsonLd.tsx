@@ -56,13 +56,6 @@ export function SoftwareApplicationJsonLd() {
           "Venus–Mars Attraction",
           "Relationship Forecast",
         ],
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "4.8",
-          ratingCount: "95",
-          bestRating: "5",
-          worstRating: "1",
-        },
       }}
     />
   );

@@ -1,7 +1,5 @@
-"use client";
-
-import React from "react";
-import { useParams } from "next/navigation";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
@@ -20,40 +18,73 @@ import {
   Clock,
   Calculator,
 } from "lucide-react";
+import type { Metadata } from "next";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 
-export default function GuidePage() {
-  const params = useParams<{ slug: string }>();
-  const guide = getGuideBySlug(params.slug);
+const SITE = "https://www.astrologyforlove.com";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string; locale: string }>;
+}): Promise<Metadata> {
+  const { slug, locale } = await params;
+  const guide = getGuideBySlug(slug);
 
   if (!guide) {
-    return (
-      <>
-        <MainHeader />
-        <main id="main-content" className="flex-1 pt-[60px]">
-          <Container size="standard" className="py-24 text-center">
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-h1)",
-                fontWeight: 500,
-              }}
-            >
-              Guide not found
-            </h1>
-            <p className="mt-4 text-[var(--color-muted-fg)]">
-              <Link
-                href={"/guides" as never}
-                className="underline"
-              >
-                Browse all guides
-              </Link>
-            </p>
-          </Container>
-        </main>
-        <Footer />
-      </>
-    );
+    return { title: "Guide Not Found" };
   }
+
+  const href = `/guides/${guide.slug}`;
+  const canonical = canonicalForLocaleRoute(locale, href);
+  const languages = buildHreflangLanguages(href);
+
+  return {
+    title: guide.title,
+    description: guide.metaDescription,
+    alternates: {
+      canonical,
+      languages,
+    },
+    openGraph: {
+      title: guide.title,
+      description: guide.metaDescription,
+      url: canonical,
+      siteName: "AstrologyForLove",
+      type: "article",
+      locale: ogLocaleForRoute(locale, href),
+      images: [
+        {
+          url: `${SITE}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: `${guide.title} — AstrologyForLove`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: guide.title,
+      description: guide.metaDescription,
+      images: [`${SITE}/opengraph-image`],
+    },
+  };
+}
+
+export default async function GuidePage({
+  params,
+}: {
+  params: Promise<{ slug: string; locale: string }>;
+}) {
+  const { slug, locale } = await params;
+  setRequestLocale(locale);
+  const guide = getGuideBySlug(slug);
+
+  if (!guide) notFound();
 
   const wordCount = guideWordCount(guide);
   const readingTime = Math.max(3, Math.ceil(wordCount / 230));
@@ -122,10 +153,8 @@ export default function GuidePage() {
       />
       <MainHeader theme="dark" />
       <main id="main-content" className="flex-1">
-        {/* Hero */}
         <section className="bg-immersive text-[var(--moonlight-cream)] relative overflow-hidden bg-stars">
           <Container size="standard" className="py-20 md:py-28 relative text-center">
-            {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
               className="flex items-center justify-center gap-1.5 text-xs text-[var(--neutral-400)] mb-8"
@@ -175,11 +204,9 @@ export default function GuidePage() {
           </Container>
         </section>
 
-        {/* Article Content */}
         <article className="py-16 md:py-24">
           <Container size="standard">
             <div className="max-w-3xl mx-auto">
-              {/* Introduction */}
               <div className="prose-afl mb-16">
                 {guide.intro.split("\n\n").map((paragraph, i) => (
                   <p
@@ -192,7 +219,6 @@ export default function GuidePage() {
                 ))}
               </div>
 
-              {/* Sections */}
               {guide.sections.map((section, i) => (
                 <section key={i} className="mb-14">
                   <h2
@@ -210,7 +236,7 @@ export default function GuidePage() {
                     {section.content.split("\n\n").map((paragraph, j) => {
                       const formatted = paragraph.replace(
                         /\*\*(.*?)\*\*/g,
-                        '<strong>$1</strong>'
+                        "<strong>$1</strong>",
                       );
                       return (
                         <p
@@ -225,7 +251,6 @@ export default function GuidePage() {
                 </section>
               ))}
 
-              {/* FAQ Section */}
               <section className="mt-16 pt-16 border-t border-[var(--color-border)]">
                 <h2
                   className="mb-10 text-center"
@@ -249,7 +274,6 @@ export default function GuidePage() {
                 </div>
               </section>
 
-              {/* Related Calculators */}
               {relatedToolDefs.length > 0 && (
                 <section className="mt-16 pt-16 border-t border-[var(--color-border)]">
                   <h2
@@ -294,7 +318,6 @@ export default function GuidePage() {
                 </section>
               )}
 
-              {/* More Guides */}
               <section className="mt-16 pt-16 border-t border-[var(--color-border)]">
                 <h2
                   className="mb-8 text-center"

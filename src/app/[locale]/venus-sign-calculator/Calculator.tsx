@@ -10,18 +10,15 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { ZodiacIcon } from "@/components/astrology/ZodiacIcon";
 import { ZODIAC_ELEMENTS } from "@/lib/astrology-data";
-import { calculateNatalChart, VENUS_SIGN_INTERPRETATIONS, type BirthDetails, type PlanetPosition } from "@/lib/astro-engine";
+import { calculateNatalChart, getPlanetPosition, VENUS_SIGN_INTERPRETATIONS, type BirthDetails, type PlanetPosition } from "@/lib/astro-engine";
 import { Heart, Sparkles, Eye, MessageCircle, Shield } from "lucide-react";
 
-export function VenusSignCalculator({
-  educationalContent,
-}: {
-  educationalContent?: React.ReactNode;
-}) {
+export function VenusSignCalculator() {
   const t = useTranslations("venus");
   const [birthDetails, setBirthDetails] = useState<Partial<BirthDetails>>({});
   const [venus, setVenus] = useState<PlanetPosition | null>(null);
   const [birthTimeKnown, setBirthTimeKnown] = useState(false);
+  const [venusCusp, setVenusCusp] = useState<{ start: PlanetPosition; end: PlanetPosition } | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const handleCalculate = () => {
@@ -36,6 +33,14 @@ export function VenusSignCalculator({
     const chart = calculateNatalChart(birthDetails as BirthDetails);
     setVenus(chart.venus);
     setBirthTimeKnown(chart.birthTimeKnown);
+    if (!chart.birthTimeKnown && birthDetails.date) {
+      const [year, month, day] = birthDetails.date.split("-").map(Number);
+      const start = getPlanetPosition("Venus", new Date(Date.UTC(year, month - 1, day, 0, 0)));
+      const end = getPlanetPosition("Venus", new Date(Date.UTC(year, month - 1, day, 23, 59)));
+      setVenusCusp(start.sign !== end.sign ? { start, end } : null);
+    } else {
+      setVenusCusp(null);
+    }
   };
 
   const interp = venus ? VENUS_SIGN_INTERPRETATIONS[venus.sign] : null;
@@ -46,6 +51,7 @@ export function VenusSignCalculator({
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<span className="text-3xl">♀</span>}
+      showFooter={false}
     >
       {/* Intro */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -101,6 +107,11 @@ export function VenusSignCalculator({
               {!birthTimeKnown && (
                 <p className="text-xs text-[var(--color-warning)] bg-[var(--color-warning-bg)] px-3 py-2 rounded-[var(--radius-md)] inline-block">
                   {t("noTimeWarning")}
+                </p>
+              )}
+              {venusCusp && (
+                <p className="text-xs text-[var(--color-warning)] bg-[var(--color-warning-bg)] px-3 py-2 rounded-[var(--radius-md)] mt-3">
+                  Birth time unknown. Venus was in {venusCusp.start.sign} at 00:00 and in {venusCusp.end.sign} at 23:59, so the sign changed during this date. The noon default is not certain.
                 </p>
               )}
             </div>
@@ -178,7 +189,6 @@ export function VenusSignCalculator({
           { title: t("relatedSynastry"), description: t("relatedSynastryDesc"), href: "/synastry-chart" },
         ]}
       />
-      {educationalContent}
     </CalculatorShell>
   );
 }

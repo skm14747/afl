@@ -39,7 +39,28 @@
     "tagline": "Tertulis di Bintang. Terasa di Hati.",
     "description": "Temukan kisah cinta kosmis Anda melalui kebijaksanaan bintang.",
     "composite": "Peta komposit",
-    "kundli": "Pencocokan kundli"
+    "kundli": "Pencocokan kundli",
+    "blog": "Blog",
+    "compatibilityGuide": "Panduan Kecocokan",
+    "loveLanguage": "Bahasa Cinta",
+    "relationshipPatterns": "Pola Hubungan",
+    "relationshipForecast": "Ramalan Hubungan",
+    "synastry": "Bagan Sinastri",
+    "moonPhase": "Jodoh Fase Bulan",
+    "marsCompat": "Kecocokan Tanda Mars",
+    "venusMars": "Daya Tarik Venus–Mars",
+    "weton": "Weton Jodoh",
+    "guides": "Panduan",
+    "zodiacCompatGuide": "Panduan Kecocokan Zodiak",
+    "venusInSignsGuide": "Panduan Venus di Zodiak",
+    "synastryExplained": "Sinastri Dijelaskan",
+    "moonSignsEmotions": "Tanda Bulan & Emosi",
+    "marriageAstrology": "Astrologi Pernikahan",
+    "allGuides": "Semua Panduan →",
+    "about": "Tentang",
+    "privacy": "Privasi",
+    "terms": "Ketentuan",
+    "contact": "Kontak"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Diperlukan untuk hasil akurat",
     "birthTimeNote": "Tanpa waktu lahir, akurasi tanda bulan mungkin berkurang.",
     "shareResults": "Bagikan Hasil Anda",
+    "linkCopied": "Tautan disalin ke papan klip!",
     "relatedTools": "Jelajahi Alat Lainnya",
     "faq": "Pertanyaan Umum",
     "howItWorks": "Cara Kerja",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Ganti Bahasa",
     "currentLanguage": "Bahasa Indonesia"
+  },
+  "chrome": {
+    "skipToContent": "Lewati ke konten utama",
+    "home": "Beranda",
+    "breadcrumb": "Jejak navigasi",
+    "mainNav": "Navigasi utama",
+    "mobileNav": "Navigasi seluler",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "availableLanguages": "Bahasa yang tersedia",
+    "needsJavascript": "Kalkulator di situs ini membutuhkan JavaScript. Semua perhitungan berjalan di peramban Anda — tidak ada data yang dikirim ke server mana pun."
+  },
+  "consent": {
+    "ariaLabel": "Persetujuan cookie",
+    "title": "Preferensi Cookie",
+    "body": "Kami menggunakan cookie untuk meningkatkan pengalaman Anda. Semua perhitungan astrologi tetap di peramban Anda — data kelahiran pribadi tidak dikumpulkan atau dikirim ke server kami.",
+    "acceptAll": "Terima Semua",
+    "rejectAll": "Tolak Semua",
+    "customize": "Sesuaikan",
+    "hide": "Sembunyikan",
+    "necessary": "Diperlukan",
+    "necessaryBody": "Penting agar situs berfungsi. Mencakup preferensi persetujuan dan pilihan bahasa. Tidak dapat dinonaktifkan.",
+    "analytics": "Analitik",
+    "analyticsBody": "Membantu kami memahami halaman dan alat yang paling sering digunakan agar dapat kami perbaiki. Tidak ada data pribadi yang dikumpulkan.",
+    "marketing": "Pemasaran",
+    "marketingBody": "Digunakan untuk atribusi anonim guna memahami bagaimana pengunjung menemukan situs. Tidak ada data pribadi yang dibagikan kepada pihak ketiga.",
+    "save": "Simpan Preferensi"
   }
 }

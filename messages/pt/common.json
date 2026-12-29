@@ -39,7 +39,28 @@
     "tagline": "Escrito nas Estrelas. Sentido no Coração.",
     "description": "Descubra sua história de amor cósmica através da sabedoria das estrelas.",
     "composite": "Mapa composto",
-    "kundli": "Matching de kundli"
+    "kundli": "Matching de kundli",
+    "blog": "Blog",
+    "compatibilityGuide": "Guia de Compatibilidade",
+    "loveLanguage": "Linguagem do Amor",
+    "relationshipPatterns": "Padrões de Relacionamento",
+    "relationshipForecast": "Previsão de Relacionamento",
+    "synastry": "Mapa de Sinastria",
+    "moonPhase": "Alma Gêmea da Fase Lunar",
+    "marsCompat": "Compatibilidade Signo Marte",
+    "venusMars": "Atração Vênus–Marte",
+    "weton": "Weton Jodoh",
+    "guides": "Guias",
+    "zodiacCompatGuide": "Guia de Compatibilidade Zodiacal",
+    "venusInSignsGuide": "Guia de Vênus nos Signos",
+    "synastryExplained": "Sinastria Explicada",
+    "moonSignsEmotions": "Signos Lunares e Emoções",
+    "marriageAstrology": "Astrologia do Casamento",
+    "allGuides": "Todos os Guias →",
+    "about": "Sobre",
+    "privacy": "Privacidade",
+    "terms": "Termos",
+    "contact": "Contato"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Necessário para resultados precisos",
     "birthTimeNote": "Sem hora de nascimento, a precisão do signo lunar pode ser reduzida.",
     "shareResults": "Compartilhe seus Resultados",
+    "linkCopied": "Link copiado para a área de transferência!",
     "relatedTools": "Explore Mais Ferramentas",
     "faq": "Perguntas Frequentes",
     "howItWorks": "Como Funciona",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Trocar Idioma",
     "currentLanguage": "Português"
+  },
+  "chrome": {
+    "skipToContent": "Ir para o conteúdo principal",
+    "home": "Início",
+    "breadcrumb": "Trilha de navegação",
+    "mainNav": "Navegação principal",
+    "mobileNav": "Navegação móvel",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "availableLanguages": "Idiomas disponíveis",
+    "needsJavascript": "As calculadoras deste site precisam de JavaScript. Todos os cálculos correm no seu navegador — nenhum dado é enviado para qualquer servidor."
+  },
+  "consent": {
+    "ariaLabel": "Consentimento de cookies",
+    "title": "Preferências de cookies",
+    "body": "Usamos cookies para melhorar a sua experiência. Todos os cálculos astrológicos permanecem no seu navegador — nenhum dado de nascimento é recolhido ou enviado para os nossos servidores.",
+    "acceptAll": "Aceitar tudo",
+    "rejectAll": "Rejeitar tudo",
+    "customize": "Personalizar",
+    "hide": "Ocultar",
+    "necessary": "Necessários",
+    "necessaryBody": "Essenciais para o funcionamento do site. Incluem preferências de consentimento e seleção de idioma. Não podem ser desativados.",
+    "analytics": "Análise",
+    "analyticsBody": "Ajuda-nos a perceber quais páginas e ferramentas são mais usadas, para as podermos melhorar. Não são recolhidos dados pessoais.",
+    "marketing": "Marketing",
+    "marketingBody": "Usado para atribuição anónima e para perceber como os visitantes encontram o site. Nenhum dado pessoal é partilhado com terceiros.",
+    "save": "Guardar preferências"
   }
 }

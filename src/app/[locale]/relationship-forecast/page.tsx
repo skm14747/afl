@@ -1,11 +1,12 @@
 import { RelationshipForecastCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { relationshipForecastEducation } from "./education";
 
 export default function RelationshipForecastPage() {
   return (
-    <RelationshipForecastCalculator
-      educationalContent={<EducationalSections content={relationshipForecastEducation} />}
-    />
+    <>
+      <RelationshipForecastCalculator />
+      <ToolEducationFooter content={relationshipForecastEducation} />
+    </>
   );
 }

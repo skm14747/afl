@@ -1,13 +1,21 @@
 import { LegalPage } from "@/components/layout/LegalPage";
 import { toolMetadata } from "@/lib/seo";
 
-export const metadata = toolMetadata({
-  title: "Privacy",
-  description: "AstrologyForLove calculates charts in your browser. Birth details you save stay on this device.",
-  ogTitle: "Privacy — AstrologyForLove",
-  ogDescription: "Charts are calculated in the browser. Saved birth details stay on this device.",
-  href: "/privacy",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return toolMetadata({
+    title: "Privacy",
+    description: "AstrologyForLove calculates charts in your browser. Birth details you save stay on this device.",
+    ogTitle: "Privacy — AstrologyForLove",
+    ogDescription: "Charts are calculated in the browser. Saved birth details stay on this device.",
+    href: "/privacy",
+    locale,
+  });
+}
 
 export default function PrivacyPage() {
   return (

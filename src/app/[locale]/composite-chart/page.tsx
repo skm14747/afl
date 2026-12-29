@@ -1,11 +1,12 @@
 import { CompositeChartCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { compositeChartEducation } from "./education";
 
 export default function CompositeChartPage() {
   return (
-    <CompositeChartCalculator
-      educationalContent={<EducationalSections content={compositeChartEducation} />}
-    />
+    <>
+      <CompositeChartCalculator />
+      <ToolEducationFooter content={compositeChartEducation} />
+    </>
   );
 }

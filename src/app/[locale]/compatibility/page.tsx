@@ -14,27 +14,41 @@ import {
   type Element,
 } from "@/lib/sign-pairs";
 import type { Metadata } from "next";
-import { buildHreflangLanguages } from "@/lib/seo";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 
 const SITE = "https://www.astrologyforlove.com";
 
-export const metadata: Metadata = {
-  title: "Zodiac Compatibility Guide — All 78 Sign Pairs",
-  description:
-    "Explore compatibility scores for every zodiac pair. See element harmony, aspect angles, and modality insights for all 78 sign combinations.",
-  alternates: {
-    canonical: `${SITE}/compatibility`,
-    languages: buildHreflangLanguages("/compatibility"),
-  },
-  openGraph: {
-    title: "Zodiac Compatibility Guide — AstrologyForLove",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const canonical = canonicalForLocaleRoute(locale, "/compatibility");
+
+  return {
+    title: "Zodiac Compatibility Guide — All 78 Sign Pairs",
     description:
-      "Complete compatibility reference for all 78 zodiac sign pairs with scores, element breakdowns, and relationship insights.",
-    url: `${SITE}/compatibility`,
-    siteName: "AstrologyForLove",
-    type: "website",
-  },
-};
+      "Explore compatibility scores for every zodiac pair. See element harmony, aspect angles, and modality insights for all 78 sign combinations.",
+    alternates: {
+      canonical,
+      languages: buildHreflangLanguages("/compatibility"),
+    },
+    openGraph: {
+      title: "Zodiac Compatibility Guide — AstrologyForLove",
+      description:
+        "Complete compatibility reference for all 78 zodiac sign pairs with scores, element breakdowns, and relationship insights.",
+      url: canonical,
+      siteName: "AstrologyForLove",
+      type: "website",
+      locale: ogLocaleForRoute(locale, "/compatibility"),
+    },
+  };
+}
 
 const ELEMENT_ICONS: Record<Element, React.ReactNode> = {
   fire: <Flame className="w-4 h-4 text-orange-400" />,
@@ -57,6 +71,29 @@ function scoreColor(score: number): string {
   return "text-rose-400";
 }
 
+const HUB_FAQS = [
+  {
+    q: "How is the compatibility score calculated?",
+    a: "Each score blends element harmony (40%) and zodiac aspect angle (60%). Element compatibility measures how naturally two elements interact — Fire with Air, Earth with Water, etc. The aspect score comes from the angular distance between two signs on the zodiac wheel: trines (120°) and sextiles (60°) are harmonious, squares (90°) are challenging, and oppositions (180°) are polarising.",
+  },
+  {
+    q: "Is Sun sign compatibility enough?",
+    a: "Sun sign compatibility is a starting point. It captures the broad dynamic between two people's core identities but misses Venus (love style), Moon (emotional needs), Mars (desire), and house overlays. For a fuller picture, use the Synastry Chart or Birth Chart Compatibility calculator.",
+  },
+  {
+    q: "What does a low score mean?",
+    a: "A lower score means the two signs share less elemental or aspect-based harmony. It does not mean the relationship cannot work — many strong partnerships have challenging Sun sign combinations. Low-scoring pairs often push each other to grow in ways easy pairings do not.",
+  },
+  {
+    q: "Why are there 78 pairs?",
+    a: "There are 12 zodiac signs. The number of unique unordered pairs (including same-sign pairs) is C(12,2) + 12 = 66 + 12 = 78. Each pair has a dedicated page with tailored insights.",
+  },
+  {
+    q: "Why do some pair URLs redirect?",
+    a: "Pair pages use one canonical alphabetical slug, such as aries-and-leo. The reverse order, leo-and-aries, permanently redirects to that canonical URL so each combination has a single indexable page.",
+  },
+] as const;
+
 export default function CompatibilityHubPage() {
   const slugs = allPairSlugs();
   const pairs = slugs.map((slug) => {
@@ -71,21 +108,50 @@ export default function CompatibilityHubPage() {
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Zodiac Compatibility Guide",
-    description:
-      "Complete compatibility reference for all 78 zodiac sign pairs.",
-    url: `${SITE}/compatibility`,
-    mainEntity: {
-      "@type": "ItemList",
-      numberOfItems: 78,
-      itemListElement: pairs.slice(0, 12).map((p, i) => ({
-        "@type": "ListItem",
-        position: i + 1,
-        name: `${p.d1.name} & ${p.d2.name} Compatibility`,
-        url: `${SITE}/compatibility/${p.slug}`,
-      })),
-    },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE}/`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Compatibility",
+            item: `${SITE}/compatibility`,
+          },
+        ],
+      },
+      {
+        "@type": "CollectionPage",
+        name: "Zodiac Compatibility Guide",
+        description:
+          "Complete compatibility reference for all 78 zodiac sign pairs.",
+        url: `${SITE}/compatibility`,
+        mainEntity: {
+          "@type": "ItemList",
+          numberOfItems: 78,
+          itemListElement: pairs.map((p, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: `${p.d1.name} & ${p.d2.name} Compatibility`,
+            url: `${SITE}/compatibility/${p.slug}`,
+          })),
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: HUB_FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
   };
 
   return (
@@ -280,7 +346,6 @@ export default function CompatibilityHubPage() {
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2">
                       {signPairs.map((p) => {
                         const other = p.s1 === sign ? p.d2 : p.d1;
-                        const otherSign = p.s1 === sign ? p.s2 : p.s1;
                         return (
                           <Link
                             key={p.slug}
@@ -321,24 +386,7 @@ export default function CompatibilityHubPage() {
               Frequently Asked Questions
             </h2>
             <div className="space-y-3">
-              {[
-                {
-                  q: "How is the compatibility score calculated?",
-                  a: "Each score blends element harmony (40%) and zodiac aspect angle (60%). Element compatibility measures how naturally two elements interact — Fire with Air, Earth with Water, etc. The aspect score comes from the angular distance between two signs on the zodiac wheel: trines (120°) and sextiles (60°) are harmonious, squares (90°) are challenging, and oppositions (180°) are polarising.",
-                },
-                {
-                  q: "Is Sun sign compatibility enough?",
-                  a: "Sun sign compatibility is a starting point. It captures the broad dynamic between two people's core identities but misses Venus (love style), Moon (emotional needs), Mars (desire), and house overlays. For a fuller picture, use the Synastry Chart or Birth Chart Compatibility calculator.",
-                },
-                {
-                  q: "What does a low score mean?",
-                  a: "A lower score means the two signs share less elemental or aspect-based harmony. It does not mean the relationship cannot work — many strong partnerships have challenging Sun sign combinations. Low-scoring pairs often push each other to grow in ways easy pairings do not.",
-                },
-                {
-                  q: "Why are there 78 pairs?",
-                  a: "There are 12 zodiac signs. The number of unique unordered pairs (including same-sign pairs) is C(12,2) + 12 = 66 + 12 = 78. Each pair has a dedicated page with tailored insights.",
-                },
-              ].map((faq) => (
+              {HUB_FAQS.map((faq) => (
                 <details
                   key={faq.q}
                   className="group rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)]/50"

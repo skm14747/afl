@@ -33,7 +33,7 @@ function analyzeTwinFlameIndicators(chartA: NatalChart, chartB: NatalChart, aspe
     description: "Cross-aspects between Venus and Mars indicate magnetic romantic and physical attraction.",
     present: venusMarsCross.length > 0,
     significance: venusMarsCross.length > 0
-      ? `Found ${venusMarsCross.length} Venus-Mars aspect(s): ${venusMarsCross.map((a) => a.aspect).join(", ")}.`
+      ? `Found ${venusMarsCross.length} Venus-Mars aspect(s): ${venusMarsCross.map((a) => `${a.planet1} ${a.aspect} ${a.planet2} (orb ${a.orb.toFixed(1)}°)`).join("; ")}.`
       : "No direct Venus-Mars aspects found — attraction may operate through other channels.",
   });
 
@@ -49,7 +49,7 @@ function analyzeTwinFlameIndicators(chartA: NatalChart, chartB: NatalChart, aspe
     description: "Moon contacts between charts indicate deep emotional recognition and familiarity.",
     present: moonHarmonious.length > 0,
     significance: moonHarmonious.length > 0
-      ? `${moonHarmonious.length} harmonious Moon aspect(s) suggest intuitive emotional understanding.`
+      ? `${moonHarmonious.length} harmonious Moon aspect(s): ${moonHarmonious.map((a) => `${a.planet1} ${a.aspect} ${a.planet2} (orb ${a.orb.toFixed(1)}°)`).join("; ")}.`
       : "Moon contacts are more complex — emotional connection may require conscious effort.",
   });
 
@@ -64,7 +64,7 @@ function analyzeTwinFlameIndicators(chartA: NatalChart, chartB: NatalChart, aspe
     description: "Sun-Moon contacts are among the most significant markers of deep relationship bonding.",
     present: sunMoonCross.length > 0,
     significance: sunMoonCross.length > 0
-      ? `Sun-Moon ${sunMoonCross[0].aspect} found — this is traditionally one of the strongest indicators of a soul-level connection.`
+      ? `Sun-Moon contacts: ${sunMoonCross.map((a) => `${a.planet1} ${a.aspect} ${a.planet2} (orb ${a.orb.toFixed(1)}°)`).join("; ")}.`
       : "No direct Sun-Moon aspects — the connection may express through other planetary channels.",
   });
 
@@ -77,8 +77,8 @@ function analyzeTwinFlameIndicators(chartA: NatalChart, chartB: NatalChart, aspe
     description: "Saturn aspects between charts suggest a fated quality — lessons, responsibility, and endurance.",
     present: saturnAspects.length > 0,
     significance: saturnAspects.length > 0
-      ? `${saturnAspects.length} Saturn aspect(s) found, suggesting themes of commitment, lessons, and lasting bonds.`
-      : "Fewer Saturn contacts may indicate a lighter, less karmically charged dynamic.",
+      ? `${saturnAspects.length} Saturn aspect(s): ${saturnAspects.slice(0, 4).map((a) => `${a.planet1} ${a.aspect} ${a.planet2} (orb ${a.orb.toFixed(1)}°)`).join("; ")}.`
+      : "Fewer Saturn contacts may indicate a lighter, less Saturn-bound dynamic.",
   });
 
   // Same sign Venus
@@ -95,7 +95,7 @@ function analyzeTwinFlameIndicators(chartA: NatalChart, chartB: NatalChart, aspe
   return indicators;
 }
 
-export function TwinFlameCalculatorWidget({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function TwinFlameCalculatorWidget() {
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
   const [chartA, setChartA] = useState<NatalChart | null>(null);
@@ -129,8 +129,12 @@ export function TwinFlameCalculatorWidget({ educationalContent }: { educationalC
       subtitle="Soul Connection"
       description="Explore the astrological indicators of a deep soul-level connection between two people. This tool examines synastry contacts traditionally associated with intense, transformative bonds."
       icon={<Flame className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
-      <div className="max-w-2xl mx-auto text-center mb-10">
+      <div className="max-w-2xl mx-auto text-center mb-10 space-y-3">
+        <p className="text-sm text-[var(--color-fg)] leading-relaxed font-medium">
+          No birth chart certifies a twin flame. This tool lists intense synastry contacts and their orbs. It cannot prove a shared soul or a destined reunion.
+        </p>
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
           Certain planetary aspects between two natal charts have been traditionally associated
           with profound soul recognition, intense attraction, and transformative relationships.
@@ -239,8 +243,8 @@ export function TwinFlameCalculatorWidget({ educationalContent }: { educationalC
             answer: "No. No astrological tool can confirm a twin flame connection. This tool identifies specific planetary contacts associated with intense bonds. The concept of twin flames is spiritual, not scientifically or astrologically provable.",
           },
           {
-            question: "What aspects indicate a twin flame connection?",
-            answer: "Sun-Moon contacts, Venus-Mars cross-aspects, North Node conjunctions, Pluto aspects to personal planets, and Saturn contacts are traditionally considered significant for deep soul-level connections.",
+            question: "What aspects does this calculator actually check?",
+            answer: "Five checks: any Venus–Mars cross-aspect, harmonious Moon contacts with a different planet, any Sun–Moon contact, any Saturn contact, and whether both Venus signs match. Each present check prints orbs. North Node conjunctions and Pluto aspects are not part of the tally. The count is not a twin-flame certificate.",
           },
         ]}
       />
@@ -252,7 +256,6 @@ export function TwinFlameCalculatorWidget({ educationalContent }: { educationalC
           { title: "Love Compatibility", description: "Zodiac sign comparison.", href: "/love-compatibility" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

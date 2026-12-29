@@ -173,7 +173,7 @@ function getMarsCompatibility(
 
 /* ── Page Component ── */
 
-export function MarsSignCompatibilityCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function MarsSignCompatibilityCalculator() {
   const [detailsA, setDetailsA] = useState<Partial<BirthDetails>>({});
   const [detailsB, setDetailsB] = useState<Partial<BirthDetails>>({});
   const [marsA, setMarsA] = useState<PlanetPosition | null>(null);
@@ -211,6 +211,7 @@ export function MarsSignCompatibilityCalculator({ educationalContent }: { educat
       subtitle="Passion & Chemistry"
       description="Mars governs desire, drive, and how you fight. Compare two Mars placements to see where the fire meets — attraction, conflict style, and physical chemistry."
       icon={<Flame className="w-8 h-8 text-[var(--romantic-rose)]" />}
+      showFooter={false}
     >
       {/* Intro */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -453,13 +454,12 @@ export function MarsSignCompatibilityCalculator({ educationalContent }: { educat
               answer: "Venus is what you want and how you give love. Mars is how you go after it and what turns you on. Venus-Mars cross-aspects (your Venus to their Mars, and vice versa) are what most astrologers check first for attraction chemistry.",
             },
             {
-              question: "Is this calculator free?",
-              answer: "Yes. The Mars sign calculation, compatibility score, and interpretations are free. No signup required.",
+              question: "How is the Mars compatibility score calculated?",
+              answer: "The two Mars signs are compared by sign distance. Trine scores 92, same sign 85, sextile 82, opposition 72, square 55, and semisextile or quincunx 48. Degree and retrograde are printed on the cards but do not change the score.",
             },
           ]}
         />
       </div>
-          {educationalContent}
     </CalculatorShell>
   );
 }

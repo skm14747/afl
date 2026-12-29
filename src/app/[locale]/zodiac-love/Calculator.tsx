@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { CalculatorShell } from "@/components/calculators/CalculatorShell";
-import { ResultsSection, RelatedTools } from "@/components/calculators/ResultsSection";
+import { ResultsSection, RelatedTools, FAQSection } from "@/components/calculators/ResultsSection";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { ZodiacIcon } from "@/components/astrology/ZodiacIcon";
@@ -38,7 +38,7 @@ const SIGN_PROFILES: Record<ZodiacSign, {
   Pisces: { ruling: "Neptune/Jupiter", modality: "Mutable", loveProfile: "Compassionate, dreamy, and boundlessly romantic. Pisces loves without limits or conditions.", strengths: ["Boundless empathy", "Creative romance", "Spiritual depth"], challenges: ["Escapism", "Boundary issues", "Idealization"], bestMatches: ["Cancer", "Scorpio", "Taurus"] },
 };
 
-export function ZodiacLoveCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function ZodiacLoveCalculator() {
   const [selectedSign, setSelectedSign] = useState<ZodiacSign | null>(null);
 
   const profile = selectedSign ? SIGN_PROFILES[selectedSign] : null;
@@ -50,6 +50,7 @@ export function ZodiacLoveCalculator({ educationalContent }: { educationalConten
       subtitle="Love Profiles"
       description="Explore how each zodiac sign expresses love, their relationship strengths, challenges, and most compatible matches."
       icon={<Star className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Sign selector */}
       <div className="max-w-4xl mx-auto">
@@ -179,68 +180,26 @@ export function ZodiacLoveCalculator({ educationalContent }: { educationalConten
         </div>
       )}
 
-      {/* Static sign profiles — always server-rendered for SEO */}
-      <section className="mt-16 max-w-4xl mx-auto">
-        <h2
-          className="text-center mb-10"
-          style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h2)", fontWeight: 600 }}
-        >
-          All 12 Zodiac Love Profiles
-        </h2>
-        <div className="space-y-8">
-          {ZODIAC_SIGNS.map((sign) => {
-            const p = SIGN_PROFILES[sign];
-            return (
-              <article
-                key={sign}
-                id={sign.toLowerCase()}
-                className="rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] p-6"
-              >
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="text-3xl">{ZODIAC_SYMBOLS[sign]}</span>
-                  <div>
-                    <h3 className="text-lg font-semibold" style={{ fontFamily: "var(--font-display)" }}>
-                      {sign} in Love
-                    </h3>
-                    <span className="text-xs text-[var(--color-muted-fg)]">
-                      {ZODIAC_DATE_RANGES[sign]} · {ZODIAC_ELEMENTS[sign]} · {p.modality} · Ruled by {p.ruling}
-                    </span>
-                  </div>
-                </div>
-                <p className="text-sm leading-relaxed mb-4">{p.loveProfile}</p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                  <div>
-                    <h4 className="font-medium text-xs uppercase tracking-wider text-[var(--champagne-gold)] mb-2">
-                      Strengths
-                    </h4>
-                    <ul className="space-y-1 text-[var(--color-muted-fg)]">
-                      {p.strengths.map((s, i) => (
-                        <li key={i}>✦ {s}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-xs uppercase tracking-wider text-[var(--romantic-rose)] mb-2">
-                      Challenges
-                    </h4>
-                    <ul className="space-y-1 text-[var(--color-muted-fg)]">
-                      {p.challenges.map((c, i) => (
-                        <li key={i}>✦ {c}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div>
-                    <h4 className="font-medium text-xs uppercase tracking-wider text-[var(--lavender-mist)] mb-2">
-                      Best Matches
-                    </h4>
-                    <p className="text-[var(--color-muted-fg)]">{p.bestMatches.join(", ")}</p>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+      <FAQSection
+        items={[
+          {
+            question: "Is a Sun-sign love profile the same as a birth chart?",
+            answer: "No. A Sun-sign profile describes the sign’s usual love style. Venus, Moon, and Mars often sit in other signs. Use Venus Sign Calculator or Moon Sign Compatibility when you have a birth date.",
+          },
+          {
+            question: "Why might my Venus sign differ from my Sun sign?",
+            answer: "Venus stays within about two signs of the Sun. Many people have a Venus sign next to their Sun sign, which changes how they show affection even if the Sun-sign profile still fits their identity.",
+          },
+          {
+            question: "How do I compare two signs after reading a profile?",
+            answer: "Open Love Compatibility and select both signs. For a full chart comparison, use Synastry Chart or Birth Chart Compatibility.",
+          },
+          {
+            question: "Are the twelve profiles only visible after I click a sign?",
+            answer: "No. All twelve sign profiles are printed on this page under their own headings. The selector is a shortcut to the same material.",
+          },
+        ]}
+      />
 
       <RelatedTools
         tools={[
@@ -249,7 +208,6 @@ export function ZodiacLoveCalculator({ educationalContent }: { educationalConten
           { title: "Moon Sign Compatibility", description: "Emotional connection.", href: "/moon-sign-compatibility" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

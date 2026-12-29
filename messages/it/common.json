@@ -39,7 +39,28 @@
     "tagline": "Scritto nelle Stelle. Sentito nel Cuore.",
     "description": "Scopri la tua storia d'amore cosmica attraverso la saggezza delle stelle.",
     "composite": "Tema composito",
-    "kundli": "Matching kundli"
+    "kundli": "Matching kundli",
+    "blog": "Blog",
+    "compatibilityGuide": "Guida alla Compatibilità",
+    "loveLanguage": "Linguaggio dell'Amore",
+    "relationshipPatterns": "Schemi Relazionali",
+    "relationshipForecast": "Previsione Relazionale",
+    "synastry": "Carta Sinastria",
+    "moonPhase": "Anima Gemella Fase Lunare",
+    "marsCompat": "Compatibilità Segno Marte",
+    "venusMars": "Attrazione Venere–Marte",
+    "weton": "Weton Jodoh",
+    "guides": "Guide",
+    "zodiacCompatGuide": "Guida alla Compatibilità Zodiacale",
+    "venusInSignsGuide": "Guida a Venere nei Segni",
+    "synastryExplained": "Sinastria Spiegata",
+    "moonSignsEmotions": "Segni Lunari ed Emozioni",
+    "marriageAstrology": "Astrologia del Matrimonio",
+    "allGuides": "Tutte le Guide →",
+    "about": "Chi siamo",
+    "privacy": "Privacy",
+    "terms": "Termini",
+    "contact": "Contatti"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Necessario per risultati precisi",
     "birthTimeNote": "Senza ora di nascita, la precisione del segno lunare potrebbe essere ridotta.",
     "shareResults": "Condividi i tuoi Risultati",
+    "linkCopied": "Link copiato negli appunti!",
     "relatedTools": "Esplora Altri Strumenti",
     "faq": "Domande Frequenti",
     "howItWorks": "Come Funziona",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Cambia Lingua",
     "currentLanguage": "Italiano"
+  },
+  "chrome": {
+    "skipToContent": "Vai al contenuto principale",
+    "home": "Inizio",
+    "breadcrumb": "Percorso di navigazione",
+    "mainNav": "Navigazione principale",
+    "mobileNav": "Navigazione mobile",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu",
+    "availableLanguages": "Lingue disponibili",
+    "needsJavascript": "I calcolatori di questo sito richiedono JavaScript. Tutti i calcoli avvengono nel tuo browser: nessun dato viene inviato ad alcun server."
+  },
+  "consent": {
+    "ariaLabel": "Consenso cookie",
+    "title": "Preferenze cookie",
+    "body": "Usiamo i cookie per migliorare la tua esperienza. Tutti i calcoli astrologici restano nel tuo browser: nessun dato di nascita viene raccolto o inviato ai nostri server.",
+    "acceptAll": "Accetta tutti",
+    "rejectAll": "Rifiuta tutti",
+    "customize": "Personalizza",
+    "hide": "Nascondi",
+    "necessary": "Necessari",
+    "necessaryBody": "Essenziali per il funzionamento del sito. Includono le preferenze di consenso e la lingua. Non possono essere disattivati.",
+    "analytics": "Analitici",
+    "analyticsBody": "Ci aiutano a capire quali pagine e strumenti vengono usati di più, così possiamo migliorarli. Non vengono raccolti dati personali.",
+    "marketing": "Marketing",
+    "marketingBody": "Usati per un'attribuzione anonima e per capire come i visitatori trovano il sito. Nessun dato personale viene condiviso con terze parti.",
+    "save": "Salva preferenze"
   }
 }

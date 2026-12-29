@@ -66,7 +66,7 @@ function getPartnerTraits(chart: NatalChart): {
   return { attractedTo, emotionalNeeds, partnerQualities, compatibleSigns };
 }
 
-export function SoulmateCalculatorWidget({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function SoulmateCalculatorWidget() {
   const t = useTranslations("soulmate");
   const [birthDetails, setBirthDetails] = useState<Partial<BirthDetails>>({});
   const [chart, setChart] = useState<NatalChart | null>(null);
@@ -92,6 +92,7 @@ export function SoulmateCalculatorWidget({ educationalContent }: { educationalCo
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Sparkles className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -296,7 +297,6 @@ export function SoulmateCalculatorWidget({ educationalContent }: { educationalCo
           { title: t("relatedMarriage"), description: t("relatedMarriageDesc"), href: "/marriage-compatibility" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

@@ -10,20 +10,35 @@ import { TextInput, DateInput } from "@/components/ui/Input";
 import { calculateLifePathNumber, LIFE_PATH_MEANINGS } from "@/lib/astro-engine";
 import { Hash, Heart, Star, AlertTriangle } from "lucide-react";
 
-function getNumerologyCompatibility(lp1: number, lp2: number) {
-  // Compatible pairs based on numerological tradition
-  const highCompat: [number, number][] = [
-    [1, 5], [1, 7], [2, 4], [2, 6], [2, 8], [3, 5], [3, 6], [3, 9],
-    [4, 6], [4, 8], [5, 7], [5, 9], [6, 9], [7, 9],
-  ];
-  const modCompat: [number, number][] = [
-    [1, 2], [1, 3], [1, 9], [2, 3], [2, 7], [3, 4], [3, 7],
-    [4, 5], [4, 7], [5, 6], [5, 8], [6, 7], [6, 8], [7, 8], [8, 9],
-  ];
+function lifePathSteps(dateStr: string): { digits: string; steps: number[]; result: number } {
+  const digits = dateStr.replace(/-/g, "");
+  const steps: number[] = [];
+  let sum = digits.split("").map(Number).reduce((a, b) => a + b, 0);
+  steps.push(sum);
+  while (sum > 9 && sum !== 11 && sum !== 22 && sum !== 33) {
+    sum = sum
+      .toString()
+      .split("")
+      .map(Number)
+      .reduce((a, b) => a + b, 0);
+    steps.push(sum);
+  }
+  return { digits, steps, result: sum };
+}
 
+const HIGH_COMPAT: [number, number][] = [
+  [1, 5], [1, 7], [2, 4], [2, 6], [2, 8], [3, 5], [3, 6], [3, 9],
+  [4, 6], [4, 8], [5, 7], [5, 9], [6, 9], [7, 9],
+];
+const MOD_COMPAT: [number, number][] = [
+  [1, 2], [1, 3], [1, 9], [2, 3], [2, 7], [3, 4], [3, 7],
+  [4, 5], [4, 7], [5, 6], [5, 8], [6, 7], [6, 8], [7, 8], [8, 9],
+];
+
+function getNumerologyCompatibility(lp1: number, lp2: number) {
   const pair = [Math.min(lp1, lp2), Math.max(lp1, lp2)] as [number, number];
-  const isHigh = highCompat.some((c) => c[0] === pair[0] && c[1] === pair[1]) || lp1 === lp2;
-  const isMod = modCompat.some((c) => c[0] === pair[0] && c[1] === pair[1]);
+  const isHigh = HIGH_COMPAT.some((c) => c[0] === pair[0] && c[1] === pair[1]) || lp1 === lp2;
+  const isMod = MOD_COMPAT.some((c) => c[0] === pair[0] && c[1] === pair[1]);
 
   if (isHigh) {
     return {
@@ -46,12 +61,14 @@ function getNumerologyCompatibility(lp1: number, lp2: number) {
   };
 }
 
-export function RelationshipNumerologyCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function RelationshipNumerologyCalculator() {
   const [dateA, setDateA] = useState("");
   const [dateB, setDateB] = useState("");
   const [result, setResult] = useState<{
     lpA: number;
     lpB: number;
+    stepsA: ReturnType<typeof lifePathSteps>;
+    stepsB: ReturnType<typeof lifePathSteps>;
     meaningA: (typeof LIFE_PATH_MEANINGS)[number];
     meaningB: (typeof LIFE_PATH_MEANINGS)[number];
     compat: ReturnType<typeof getNumerologyCompatibility>;
@@ -70,6 +87,8 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
     setResult({
       lpA,
       lpB,
+      stepsA: lifePathSteps(dateA),
+      stepsB: lifePathSteps(dateB),
       meaningA: LIFE_PATH_MEANINGS[lpA] || LIFE_PATH_MEANINGS[lpA > 9 ? lpA : 1],
       meaningB: LIFE_PATH_MEANINGS[lpB] || LIFE_PATH_MEANINGS[lpB > 9 ? lpB : 1],
       compat: getNumerologyCompatibility(lpA, lpB),
@@ -82,6 +101,7 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
       subtitle="Life Path Compatibility"
       description="Discover how your Life Path numbers interact and what numerology reveals about your relationship dynamics."
       icon={<Hash className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -103,6 +123,42 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
             </Button>
           </div>
         </Card>
+      </div>
+
+      <div className="max-w-3xl mx-auto mt-12 mb-4">
+        <h2
+          className="text-center mb-4"
+          style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}
+        >
+          Life Path pairing table
+        </h2>
+        <p className="text-sm text-[var(--color-muted-fg)] text-center mb-4">
+          Same numbers count as Strong. Unlisted pairs are Growth-Oriented. This table is the one the calculator uses. Name-based numbers are not calculated.
+        </p>
+        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)]">
+          <table className="w-full text-sm">
+            <thead>
+              <tr className="border-b border-[var(--color-border-subtle)]">
+                <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Band</th>
+                <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Pairs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr className="border-b border-[var(--color-border-subtle)]">
+                <td className="py-2 px-3">Strong</td>
+                <td className="py-2 px-3 text-[var(--color-muted-fg)]">
+                  Same number, plus {HIGH_COMPAT.map((p) => p.join("–")).join(", ")}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-2 px-3">Moderate</td>
+                <td className="py-2 px-3 text-[var(--color-muted-fg)]">
+                  {MOD_COMPAT.map((p) => p.join("–")).join(", ")}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {result && (
@@ -142,6 +198,15 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
               </p>
             </div>
 
+            <div className="max-w-2xl mx-auto mb-8 text-sm text-[var(--color-muted-fg)] space-y-2">
+              <p>
+                Person A {result.stepsA.digits}: {result.stepsA.digits.split("").join("+")} = {result.stepsA.steps.join(" → ")} → Life Path {result.lpA}.
+              </p>
+              <p>
+                Person B {result.stepsB.digits}: {result.stepsB.digits.split("").join("+")} = {result.stepsB.steps.join(" → ")} → Life Path {result.lpB}.
+              </p>
+            </div>
+
             {/* Individual interpretations */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto">
               <InsightBlock title={`Life Path ${result.lpA} in Love`} content={result.meaningA.inLove} icon={<Heart className="w-4 h-4" />} variant="gold" />
@@ -176,9 +241,10 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
 
       <FAQSection
         items={[
-          { question: "What is a Life Path number?", answer: "It's the most significant number in numerology, derived from your full birth date. It represents your core personality, life purpose, and the qualities you bring to relationships." },
-          { question: "What are Master Numbers?", answer: "Numbers 11, 22, and 33 are considered Master Numbers in numerology — they carry intensified energy and are not reduced further. They indicate heightened intuition, vision, or spiritual purpose." },
-          { question: "Is numerology the same as astrology?", answer: "No. Numerology uses numbers derived from dates and names, while astrology uses planetary positions. Both offer complementary perspectives on personality and relationships." },
+          { question: "How is a Life Path number calculated on this page?", answer: "The date is written as YYYYMMDD and the eight digits are added. If the sum is above 9 and is not 11, 22, or 33, the digits are added again until a single digit or master number remains. The result panel prints those steps for both dates." },
+          { question: "What are Master Numbers, and how are they paired?", answer: "11, 22, and 33 are not reduced further. The pairing table only lists 1–9, so a master number with a different Life Path is Growth-Oriented unless both people share the same master number, which counts as Strong." },
+          { question: "What do Strong, Moderate, and Growth-Oriented mean here?", answer: "Same numbers and the listed Strong pairs score 82. Listed Moderate pairs score 62. Every other pair scores 45. Those figures are band constants, not a sliding percentage. Name-based numbers are not calculated." },
+          { question: "Is numerology the same as astrology?", answer: "No. This page uses Life Path numbers from birth dates only. It does not calculate name numbers. Astrology uses planetary positions." },
         ]}
       />
 
@@ -189,7 +255,6 @@ export function RelationshipNumerologyCalculator({ educationalContent }: { educa
           { title: "Marriage Compatibility", description: "Chart-based partnership analysis.", href: "/marriage-compatibility" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

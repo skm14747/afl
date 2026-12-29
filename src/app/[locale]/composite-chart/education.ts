@@ -4,24 +4,65 @@ export const compositeChartEducation: EducationalContent = {
   toolId: "composite-chart",
   howItWorks: {
     paragraphs: [
-      "A composite chart is created by calculating the midpoint of each planet pair between two natal charts. Your Sun's midpoint with your partner's Sun becomes the composite Sun, and so on for every planet and point.",
-      "This calculator computes midpoints for the Sun, Moon, Mercury, Venus, Mars, Jupiter, and Saturn using the astronomy-engine ephemeris. When birth times are provided, it also calculates the composite Ascendant and Midheaven.",
-      "The resulting chart represents the relationship itself — not either individual — and is interpreted as a standalone birth chart for the partnership.",
+      "A composite chart places each planet at the shorter-arc midpoint of the two people’s tropical longitudes. Person A’s Venus at 10° Taurus and Person B’s Venus at 20° Taurus produce a composite Venus near 15° Taurus. The calculator does this for the Sun, Moon, Mercury, Venus, Mars, Jupiter, Saturn, and the outer planets, then draws the midpoint chart.",
+      "After calculation the page prints the midpoint degrees, not only the wheel. Degree matters because a composite Venus at 1° and a composite Venus at 29° are different stories even in the same sign. Retrograde is marked when either natal planet was retrograde, following the engine’s composite rule: A retrograde OR B retrograde marks the composite body retrograde.",
+      "The composite Ascendant is computed only when both natal charts have an Ascendant, which needs time and city for both people. Whole-sign houses then follow that composite Ascendant. This page does not compute a Midheaven. If you need angles beyond the Ascendant, this tool does not supply them. The composite chart object can also midpoint the North Node when both charts carry one, but the public table lists Sun through Pluto plus the Ascendant when available.",
+      "The Davison chart is a different technique. It casts a real natal chart for the midpoint in time and the midpoint in place of the two births. The midpoint instant is the average of the two birth instants. Latitude is the average of the two latitudes. Longitude uses the shorter arc. The Davison appears only when both people have a birth time and a city. The composite is mathematical. The Davison is an actual sky at a midpoint instant.",
     ],
   },
   whatThisTellsYou: {
     points: [
-      { heading: "The relationship's identity", body: "The composite Sun sign and house describe the core purpose and identity of the relationship — what it is about at its best." },
-      { heading: "Emotional tone", body: "The composite Moon describes how the relationship feels on a day-to-day basis. Its sign and aspects indicate the emotional climate of the partnership." },
-      { heading: "Communication style", body: "Composite Mercury reveals how the couple communicates and makes decisions together. Its aspects show whether dialogue flows or requires effort." },
-      { heading: "Love expression", body: "Composite Venus describes how the relationship expresses love and what brings the couple pleasure. It indicates the relationship's aesthetic and romantic style." },
+      {
+        heading: "Composite Sun",
+        body: "The midpoint Sun describes the relationship’s identity — what the bond is about when both people are in it. Read sign and degree.",
+      },
+      {
+        heading: "Composite Moon",
+        body: "The midpoint Moon describes the emotional climate of the relationship. Without both birth times the natal Moons are noon estimates, so the composite Moon is approximate. The engine still marks composite moonUncertain as false; treat unknown-time Moons as estimates anyway.",
+      },
+      {
+        heading: "Composite Venus and Mars",
+        body: "Venus describes how the relationship enjoys and expresses affection. Mars describes how the relationship asserts and pursues. Degrees are listed with the signs.",
+      },
+      {
+        heading: "Composite Ascendant",
+        body: "When both Ascendants exist, their midpoint becomes the composite Ascendant and whole-sign houses follow. Without times and cities, houses stay off the chart. The composite Ascendant is not marked retrograde.",
+      },
+      {
+        heading: "Davison versus composite",
+        body: "Use the composite for midpoint symbolism. Use the Davison when you want a chart that corresponds to a real moment and place halfway between the births. The Davison column on the table appears only when that second chart can be cast.",
+      },
     ],
   },
   astrologyBehindIt: {
     paragraphs: [
-      "The composite chart technique was popularized in the 1970s by John Townley and refined by Robert Hand. It differs from synastry in that it creates a single chart for the relationship rather than comparing two individual charts.",
-      "The midpoint method works because midpoints represent the blended energy between two points. The composite chart captures the emergent properties of the relationship — dynamics that neither individual would create alone.",
-      "Some astrologers also use the Davison chart (a time-space midpoint chart) as an alternative composite method. The Davison chart uses the midpoint of both birth dates and locations to find a real astronomical moment, while the standard composite chart uses mathematical midpoints that may not correspond to any actual sky configuration.",
+      "The midpoint composite was popularised in the twentieth century as a way to read the relationship as if it were a person. Synastry asks how A’s planets aspect B’s planets. The composite asks what chart the pair produces together.",
+      "Shorter-arc midpoints matter near 0° Aries. A planet at 2° and a planet at 358° midpoint near 0°, not near 180°. The engine uses that shorter arc. The same shorter-arc rule is used for the Davison longitude.",
+      "Because the composite is mathematical, some composite skies never occurred. That is acceptable for the technique. The Davison chart exists for readers who want a real horoscope.",
+      "This site does not claim a composite Midheaven. Angles other than the Ascendant are not part of the current public table. Education on this page will not describe a Midheaven reading the calculator does not print.",
     ],
   },
+  extraSections: [
+    {
+      title: "Reading the midpoint table",
+      paragraphs: [
+        "After calculation the table lists each composite body as degree and sign. Use the degree when you later compare a transit or a synastry contact to the composite. A composite Venus at 29° is about to change sign; a composite Venus at 1° has just entered. A ℞ mark means at least one natal planet was retrograde.",
+        "If both Ascendants exist, the composite Ascendant row appears and whole-sign houses can be drawn. If either birth time or city is missing, that row stays off. The Davison column appears only when both charts can be timed and located.",
+      ],
+    },
+    {
+      title: "Inputs required for each output",
+      table: {
+        caption: "Composite versus Davison data rules on this page.",
+        headers: ["Output", "Required from both people", "If missing"],
+        rows: [
+          ["Composite planets", "Birth dates", "Form will not calculate"],
+          ["Composite Moon accuracy", "Birth times preferred", "Noon natal Moons; composite Moon approximate"],
+          ["Composite Ascendant and houses", "Time and city", "Row and houses stay off"],
+          ["Davison chart", "Time and city", "Note asks for both; composite still draws"],
+          ["Midheaven", "Not computed", "Omitted on purpose"],
+        ],
+      },
+    },
+  ],
 };

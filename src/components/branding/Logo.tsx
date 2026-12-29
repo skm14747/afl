@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useTranslations } from "next-intl";
 import { CosmicSymbol } from "./CosmicSymbol";
 
 interface LogoProps {
@@ -24,6 +25,7 @@ export function Logo({
   showTagline = false,
   className = "",
 }: LogoProps) {
+  const t = useTranslations("meta");
   const s = sizes[size];
 
   const wordmarkColor = {
@@ -58,7 +60,7 @@ export function Logo({
             className={`${taglineColor} ${s.tagline} tracking-widest uppercase mt-1`}
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Written in the Stars. Felt in the Heart.
+            {t("tagline")}
           </span>
         )}
       </div>
@@ -80,7 +82,7 @@ export function Logo({
             className={`${taglineColor} ${s.tagline} tracking-widest uppercase mt-0.5`}
             style={{ fontFamily: "var(--font-body)" }}
           >
-            Written in the Stars. Felt in the Heart.
+            {t("tagline")}
           </span>
         )}
       </div>

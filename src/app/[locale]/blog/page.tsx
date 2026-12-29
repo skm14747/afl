@@ -6,27 +6,39 @@ import { Link } from "@/i18n/navigation";
 import { ChevronRight, BookOpen, Calendar } from "lucide-react";
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
-import { buildHreflangLanguages } from "@/lib/seo";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 
-const SITE = "https://www.astrologyforlove.com";
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const canonical = canonicalForLocaleRoute(locale, "/blog");
 
-export const metadata: Metadata = {
-  title: "Blog — Love Astrology Articles & Guides",
-  description:
-    "Guides on zodiac compatibility, Venus signs, Moon sign emotional needs, and relationship astrology. Written to help you understand your chart.",
-  alternates: {
-    canonical: `${SITE}/blog`,
-    languages: buildHreflangLanguages("/blog"),
-  },
-  openGraph: {
-    title: "Blog — AstrologyForLove",
+  return {
+    title: "Blog — Love Astrology Essays",
     description:
-      "Love astrology guides, zodiac compatibility deep dives, and relationship insights.",
-    url: `${SITE}/blog`,
-    siteName: "AstrologyForLove",
-    type: "website",
-  },
-};
+      "Essays on the four elements in love, attachment styles and the chart, and Mars through the twelve signs. Longer how-to guides live on the Guides hub.",
+    alternates: {
+      canonical,
+      languages: buildHreflangLanguages("/blog"),
+    },
+    openGraph: {
+      title: "Blog — AstrologyForLove",
+      description:
+        "Remaining love astrology essays: elements, attachment styles, and Mars in signs.",
+      url: canonical,
+      siteName: "AstrologyForLove",
+      type: "website",
+      locale: ogLocaleForRoute(locale, "/blog"),
+    },
+  };
+}
 
 const CATEGORY_LABELS: Record<string, string> = {
   guides: "Guides",
@@ -85,14 +97,86 @@ export default async function BlogIndexPage({
                 Love Astrology Blog
               </h1>
               <p className="text-[var(--neutral-300)] max-w-2xl mx-auto leading-[1.7] text-[0.95rem]">
-                Guides on compatibility, Venus signs, Moon sign needs, and the
-                astrology behind every calculator on this site.
+                Three remaining essays: how the four elements shape
+                relationships, how attachment styles map onto the chart, and
+                how Mars through the twelve signs handles desire and conflict.
+                Compatibility, Venus, synastry, and other how-to guides now
+                live on the{" "}
+                <Link
+                  href={"/guides" as never}
+                  className="text-[var(--cosmic-rose)] underline underline-offset-2 hover:text-[var(--champagne-gold)]"
+                >
+                  Guides
+                </Link>{" "}
+                hub.
               </p>
             </div>
           </Container>
         </div>
 
         <Container size="standard" className="py-12 md:py-16">
+          <section className="max-w-3xl mx-auto mb-14 space-y-5">
+            <h2
+              className="mb-4"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--text-h3)",
+                fontWeight: 500,
+              }}
+            >
+              What this blog still covers
+            </h2>
+            <p className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]">
+              The three essays below are original pieces that do not duplicate a
+              guide. Elements in Love explains how Fire, Earth, Air, and Water
+              set the default rhythm of a relationship before any calculator
+              score is involved. Attachment Styles and Astrology maps anxious,
+              avoidant, and secure patterns onto the Moon, Venus, Saturn, and
+              the fourth house. Mars in Signs walks through desire, pursuit,
+              and conflict style for all twelve placements.
+            </p>
+            <p className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]">
+              Longer reference articles — zodiac compatibility method, Venus in
+              every sign, synastry, composite versus synastry, guna milan,
+              Moon-sign needs, Saturn and commitment, breakups, numerology, moon
+              phases, Venus-Mars chemistry, and twin-flame chart markers — now
+              live on the Guides hub. Old blog URLs for those topics permanently
+              redirect there so readers and crawlers land on one canonical
+              article.
+            </p>
+            <p className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]">
+              Use a blog essay when you want a single theme explained in prose.
+              Use a guide when you need a structured walkthrough with FAQs and
+              related calculators. Use a calculator when you want the chart math
+              run in your browser. None of these pages send birth data to a
+              server.
+            </p>
+            <h2
+              className="pt-4 mb-4"
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--text-h3)",
+                fontWeight: 500,
+              }}
+            >
+              How to read these essays with a chart
+            </h2>
+            <p className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]">
+              Start with the Sun-sign or element sketch only as a first filter.
+              Then check Moon for emotional weather, Venus for how affection is
+              given, and Mars for how conflict starts. If two people look easy
+              as Sun signs and difficult as Moons, the essay on attachment and
+              the Moon-sign guide will explain more than a compatibility
+              percentage. If chemistry is the question, read Mars in signs and
+              then run the Venus-Mars calculator with real birth data.
+            </p>
+            <p className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]">
+              Astrology describes patterns. It does not decide whether two
+              people should stay together. These essays are written so a reader
+              can name a dynamic, test it against lived experience, and then
+              use a chart tool without treating any score as a verdict.
+            </p>
+          </section>
           {posts.length === 0 ? (
             <p className="text-center text-[var(--color-muted-fg)]">
               No posts yet. Check back soon.

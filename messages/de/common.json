@@ -39,7 +39,28 @@
     "tagline": "In den Sternen geschrieben. Im Herzen gefühlt.",
     "description": "Entdecken Sie Ihre kosmische Liebesgeschichte durch die Weisheit der Sterne.",
     "composite": "Komposit-Horoskop",
-    "kundli": "Kundli-Matching"
+    "kundli": "Kundli-Matching",
+    "blog": "Blog",
+    "compatibilityGuide": "Kompatibilitäts-Guide",
+    "loveLanguage": "Liebessprache",
+    "relationshipPatterns": "Beziehungsmuster",
+    "relationshipForecast": "Beziehungsprognose",
+    "synastry": "Synastrie-Horoskop",
+    "moonPhase": "Mondphasen-Seelenverwandte",
+    "marsCompat": "Marszeichen-Kompatibilität",
+    "venusMars": "Venus–Mars-Anziehung",
+    "weton": "Weton Jodoh",
+    "guides": "Ratgeber",
+    "zodiacCompatGuide": "Sternzeichen-Kompatibilitäts-Guide",
+    "venusInSignsGuide": "Venus in den Sternzeichen",
+    "synastryExplained": "Synastrie erklärt",
+    "moonSignsEmotions": "Mondzeichen und Emotionen",
+    "marriageAstrology": "Ehe-Astrologie",
+    "allGuides": "Alle Ratgeber →",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "terms": "Nutzungsbedingungen",
+    "contact": "Kontakt"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Erforderlich für genaue Ergebnisse",
     "birthTimeNote": "Ohne Geburtszeit kann die Genauigkeit des Mondzeichens reduziert sein und der Aszendent nicht berechnet werden.",
     "shareResults": "Teilen Sie Ihre Ergebnisse",
+    "linkCopied": "Link in die Zwischenablage kopiert!",
     "relatedTools": "Weitere Tools entdecken",
     "faq": "Häufig gestellte Fragen",
     "howItWorks": "So funktioniert es",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Sprache wechseln",
     "currentLanguage": "Deutsch"
+  },
+  "chrome": {
+    "skipToContent": "Zum Hauptinhalt springen",
+    "home": "Startseite",
+    "breadcrumb": "Brotkrümelnavigation",
+    "mainNav": "Hauptnavigation",
+    "mobileNav": "Mobile Navigation",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen",
+    "availableLanguages": "Verfügbare Sprachen",
+    "needsJavascript": "Die Rechner auf dieser Website benötigen JavaScript. Alle Berechnungen laufen in Ihrem Browser — es werden keine Daten an einen Server gesendet."
+  },
+  "consent": {
+    "ariaLabel": "Cookie-Einwilligung",
+    "title": "Cookie-Einstellungen",
+    "body": "Wir verwenden Cookies, um Ihr Erlebnis zu verbessern. Alle astrologischen Berechnungen bleiben in Ihrem Browser — persönliche Geburtsdaten werden weder erfasst noch an unsere Server gesendet.",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "customize": "Anpassen",
+    "hide": "Ausblenden",
+    "necessary": "Notwendig",
+    "necessaryBody": "Erforderlich, damit die Website funktioniert. Umfasst Einwilligungseinstellungen und Sprachauswahl. Kann nicht deaktiviert werden.",
+    "analytics": "Analyse",
+    "analyticsBody": "Hilft uns zu verstehen, welche Seiten und Tools am häufigsten genutzt werden, damit wir sie verbessern können. Es werden keine personenbezogenen Daten erfasst.",
+    "marketing": "Marketing",
+    "marketingBody": "Wird für anonyme Zuordnung verwendet, um zu verstehen, wie Besucher die Website finden. Es werden keine personenbezogenen Daten an Dritte weitergegeben.",
+    "save": "Einstellungen speichern"
   }
 }

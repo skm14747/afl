@@ -1,11 +1,12 @@
 import { BirthChartCompatibilityCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { birthChartCompatEducation } from "./education";
 
 export default function BirthChartCompatibilityPage() {
   return (
-    <BirthChartCompatibilityCalculator
-      educationalContent={<EducationalSections content={birthChartCompatEducation} />}
-    />
+    <>
+      <BirthChartCompatibilityCalculator />
+      <ToolEducationFooter content={birthChartCompatEducation} />
+    </>
   );
 }

@@ -23,8 +23,37 @@
 - [Twin Flame Calculator](https://www.astrologyforlove.com/twin-flame-calculator): Examine synastry indicators traditionally associated with deep soul connections.
 - [Relationship Numerology](https://www.astrologyforlove.com/relationship-numerology): Compare Life Path numbers for numerological relationship insights.
 - [Zodiac Love Guide](https://www.astrologyforlove.com/zodiac-love): Explore how each zodiac sign expresses love, with strengths and best matches.
+- [Zodiac Compatibility Hub](https://www.astrologyforlove.com/compatibility): All 78 Sun-sign pair pages. Canonical URLs use alphabetical slugs such as `/compatibility/aries-and-leo`. Reverse slugs redirect to that form.
 - [Kundli Matching](https://www.astrologyforlove.com/kundli-matching): Vedic marriage match — 36 guna, Mangal dosha, and ten poruthams.
+- [कुंडली मिलान](https://www.astrologyforlove.com/hi/kundli-milan): Hindi kundli matching with Ashtakoota tables, Mangal dosha, and ten poruthams.
 - [Weton Jodoh](https://www.astrologyforlove.com/weton-jodoh): Javanese love match from two birth dates.
+- [Kalkulator Weton Jodoh](https://www.astrologyforlove.com/id/weton-jodoh): Indonesian weton jodoh calculator with neptu tables and the remainder-8 labels.
+
+## Guides
+
+- [Guides hub](https://www.astrologyforlove.com/guides): Educational love-astrology guides.
+- [Zodiac Compatibility Guide](https://www.astrologyforlove.com/guides/zodiac-compatibility-guide): Elements, modalities, aspects, and what a Sun sign score does not capture.
+- [Venus in Signs Guide](https://www.astrologyforlove.com/guides/venus-in-signs-guide): Venus through all 12 signs and how the placement shapes love.
+- [Synastry Explained](https://www.astrologyforlove.com/guides/synastry-explained): How to read aspects, orbs, and house overlays between two charts.
+- [Moon Signs and Emotional Needs](https://www.astrologyforlove.com/guides/moon-signs-emotional-needs): Moon sign needs and emotional compatibility in love.
+- [Marriage Astrology](https://www.astrologyforlove.com/guides/marriage-astrology-guide): 7th house, Saturn, Venus, and commitment indicators.
+- [Soulmate Signs](https://www.astrologyforlove.com/guides/soulmate-signs-astrology): Chart markers associated with soul-level connection.
+- [Twin Flame Astrology](https://www.astrologyforlove.com/guides/twin-flame-astrology): Mirror aspects, nodal contacts, Vertex, and what the chart does not prove.
+- [Venus-Mars Chemistry](https://www.astrologyforlove.com/guides/venus-mars-chemistry): Cross-chart Venus-Mars aspects, including direction and per-aspect examples.
+- [Composite vs Synastry](https://www.astrologyforlove.com/guides/composite-vs-synastry): When to use synastry, the composite chart, and the Davison chart.
+- [Guna Milan Explained](https://www.astrologyforlove.com/guides/guna-milan-explained): Ashtakoota matching, per-koota points, and how to read a 36-point score.
+- [Love Languages and Astrology](https://www.astrologyforlove.com/guides/love-languages-and-astrology): Venus, Moon, and Mars mapped to love languages.
+- [Moon Phases and Love](https://www.astrologyforlove.com/guides/moon-phases-love): Monthly lunar phases plus eight natal Moon phase profiles.
+- [Saturn and Commitment](https://www.astrologyforlove.com/guides/saturn-and-commitment): Saturn-Sun, Saturn-Moon, and Saturn-Venus contacts in love.
+- [Breakup Astrology](https://www.astrologyforlove.com/guides/breakup-astrology): Saturn, Pluto, Uranus, and eclipse transits around relationship endings.
+- [Numerology Love Guide](https://www.astrologyforlove.com/guides/numerology-love-guide): Life Path numbers 1-9 and master numbers 11, 22, and 33.
+
+## Blog
+
+- [Blog hub](https://www.astrologyforlove.com/blog): Remaining unique essays.
+- [Elements in Love](https://www.astrologyforlove.com/blog/elements-in-love): How Fire, Earth, Air, and Water shape relationships.
+- [Attachment Styles and Astrology](https://www.astrologyforlove.com/blog/attachment-styles-astrology): Attachment patterns mapped to Moon, Venus, Saturn, and the 4th house.
+- [Mars in Signs Guide](https://www.astrologyforlove.com/blog/mars-in-signs-guide): Mars through the 12 signs — desire, conflict, and passion.
 
 ## About
 

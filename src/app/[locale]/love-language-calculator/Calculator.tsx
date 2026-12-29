@@ -46,7 +46,7 @@ const DIMENSION_COLORS: Record<string, string> = {
   "quality-time": "var(--romantic-rose)",
 };
 
-export function LoveLanguageCalculatorWidget({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function LoveLanguageCalculatorWidget() {
   const [birthDetails, setBirthDetails] = useState<Partial<BirthDetails>>({});
   const [result, setResult] = useState<LoveLanguageResult | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -74,6 +74,7 @@ export function LoveLanguageCalculatorWidget({ educationalContent }: { education
       subtitle="Venus · Moon · Mars"
       description="Your Venus sign reveals how you give love. Your Moon sign reveals how you need to receive it. Your Mars sign reveals how you pursue it. Together, they map your astrological love language."
       icon={<MessageCircleHeart className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Introduction */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -290,7 +291,7 @@ export function LoveLanguageCalculatorWidget({ educationalContent }: { education
           },
           {
             question: "Why do you use Venus, Moon, AND Mars?",
-            answer: "Venus alone only tells half the story — it shows how you give love. Moon reveals how you need to receive it, which is often different. Mars adds the dimension of active desire and pursuit. Together, they create a complete love language profile.",
+            answer: "Primary giving comes from Venus weights alone. Primary receiving comes from Moon weights alone. The five bars blend Venus 40%, Moon 40%, and Mars 20%. Mars also supplies the desire paragraph, which is not a sixth love language.",
           },
           {
             question: "Do I need my exact birth time?",
@@ -323,7 +324,6 @@ export function LoveLanguageCalculatorWidget({ educationalContent }: { education
           },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

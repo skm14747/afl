@@ -4,6 +4,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/Card";
 import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { Star } from "lucide-react";
 
 interface ResultsSectionProps {
@@ -114,13 +115,14 @@ interface RelatedToolsProps {
 }
 
 export function RelatedTools({ tools, className }: RelatedToolsProps) {
+  const t = useTranslations("calc");
   return (
     <section className={cn("mt-12 pt-10 border-t border-[var(--color-border-subtle)]", className)}>
       <h3
         className="text-center mb-6"
         style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}
       >
-        Explore More Tools
+        {t("relatedTools")}
       </h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         {tools.map((tool) => (
@@ -146,6 +148,7 @@ interface FAQSectionProps {
 }
 
 export function FAQSection({ items, className }: FAQSectionProps) {
+  const t = useTranslations("calc");
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -169,7 +172,7 @@ export function FAQSection({ items, className }: FAQSectionProps) {
         className="text-center mb-8"
         style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}
       >
-        Frequently Asked Questions
+        {t("faq")}
       </h3>
       <div className="max-w-2xl mx-auto space-y-6">
         {items.map((item, i) => (
@@ -190,12 +193,13 @@ interface ShareResultProps {
 }
 
 export function ShareResult({ title, text, className }: ShareResultProps) {
+  const t = useTranslations("calc");
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({ title, text, url: window.location.href });
     } else {
       await navigator.clipboard.writeText(`${title}\n${text}\n${window.location.href}`);
-      alert("Link copied to clipboard!");
+      alert(t("linkCopied"));
     }
   };
 
@@ -205,7 +209,7 @@ export function ShareResult({ title, text, className }: ShareResultProps) {
         onClick={handleShare}
         className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-[var(--champagne-gold)] border border-[var(--gold-200)] rounded-[var(--radius-full)] hover:bg-[var(--gold-50)] transition-colors cursor-pointer"
       >
-        <span>✦</span> Share Your Results
+        <span>✦</span> {t("shareResults")}
       </button>
     </div>
   );

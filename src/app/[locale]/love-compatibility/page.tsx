@@ -1,11 +1,12 @@
 import { LoveCompatibilityCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { loveCompatEducation } from "./education";
 
 export default function LoveCompatibilityPage() {
   return (
-    <LoveCompatibilityCalculator
-      educationalContent={<EducationalSections content={loveCompatEducation} />}
-    />
+    <>
+      <LoveCompatibilityCalculator />
+      <ToolEducationFooter content={loveCompatEducation} />
+    </>
   );
 }

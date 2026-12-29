@@ -37,7 +37,7 @@ const PLANET_LABELS: Record<string, { symbol: string; label: string }> = {
   pluto: { symbol: "♇", label: "Pluto" },
 };
 
-export function BirthChartCompatibilityCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function BirthChartCompatibilityCalculator() {
   const t = useTranslations("birthChartCompat");
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
@@ -69,6 +69,7 @@ export function BirthChartCompatibilityCalculator({ educationalContent }: { educ
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Compass className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -239,7 +240,6 @@ export function BirthChartCompatibilityCalculator({ educationalContent }: { educ
           { title: t("relatedVenus"), description: t("relatedVenusDesc"), href: "/venus-sign-calculator" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

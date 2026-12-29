@@ -1,11 +1,12 @@
 import { TwinFlameCalculatorWidget } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { twinFlameEducation } from "./education";
 
 export default function TwinFlameCalculatorPage() {
   return (
-    <TwinFlameCalculatorWidget
-      educationalContent={<EducationalSections content={twinFlameEducation} />}
-    />
+    <>
+      <TwinFlameCalculatorWidget />
+      <ToolEducationFooter content={twinFlameEducation} />
+    </>
   );
 }

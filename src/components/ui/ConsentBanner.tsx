@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { useTranslations } from "next-intl";
 
 const STORAGE_KEY = "afl.cookie-consent";
 
@@ -41,6 +42,7 @@ export function hasConsent(category: ConsentCategory): boolean {
 }
 
 export function ConsentBanner() {
+  const t = useTranslations("consent");
   const [visible, setVisible] = useState(false);
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -91,18 +93,16 @@ export function ConsentBanner() {
     <div
       className="fixed inset-x-0 bottom-0 z-[200] border-t border-[var(--color-border-subtle)] bg-[var(--color-surface)] px-4 py-4 shadow-lg"
       role="dialog"
-      aria-label="Cookie consent"
+      aria-label={t("ariaLabel")}
     >
       <div className="mx-auto max-w-4xl">
         <div className="flex flex-col gap-4">
           {/* Main message */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex-1">
-              <p className="text-sm font-medium mb-1">Cookie Preferences</p>
+              <p className="text-sm font-medium mb-1">{t("title")}</p>
               <p className="max-w-2xl text-xs leading-relaxed text-[var(--neutral-300)]">
-                We use cookies to improve your experience. All astrological
-                calculations stay in your browser — no personal birth data is
-                ever collected or sent to our servers.
+                {t("body")}
               </p>
             </div>
             <div className="flex flex-shrink-0 gap-2">
@@ -111,21 +111,21 @@ export function ConsentBanner() {
                 onClick={acceptAll}
                 className="rounded-lg bg-[var(--crimson-love)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--primary-600)]"
               >
-                Accept All
+                {t("acceptAll")}
               </button>
               <button
                 type="button"
                 onClick={rejectAll}
                 className="rounded-lg border border-[var(--color-border-subtle)] px-4 py-2 text-xs font-medium text-[var(--neutral-300)] transition-colors hover:border-[var(--cosmic-rose)]"
               >
-                Reject All
+                {t("rejectAll")}
               </button>
               <button
                 type="button"
                 onClick={() => setShowDetails(!showDetails)}
                 className="rounded-lg border border-[var(--color-border-subtle)] px-4 py-2 text-xs font-medium text-[var(--neutral-300)] transition-colors hover:border-[var(--cosmic-rose)]"
               >
-                {showDetails ? "Hide" : "Customize"}
+                {showDetails ? t("hide") : t("customize")}
               </button>
             </div>
           </div>
@@ -143,11 +143,10 @@ export function ConsentBanner() {
                 />
                 <span className="flex-1">
                   <span className="font-medium text-[var(--color-fg)]">
-                    Necessary
+                    {t("necessary")}
                   </span>
                   <span className="block text-[var(--neutral-400)] mt-0.5">
-                    Essential for the site to function. Includes consent
-                    preferences and language selection. Cannot be disabled.
+                    {t("necessaryBody")}
                   </span>
                 </span>
               </label>
@@ -162,11 +161,10 @@ export function ConsentBanner() {
                 />
                 <span className="flex-1">
                   <span className="font-medium text-[var(--color-fg)]">
-                    Analytics
+                    {t("analytics")}
                   </span>
                   <span className="block text-[var(--neutral-400)] mt-0.5">
-                    Helps us understand which pages and tools are used most, so
-                    we can improve them. No personal data is collected.
+                    {t("analyticsBody")}
                   </span>
                 </span>
               </label>
@@ -181,12 +179,10 @@ export function ConsentBanner() {
                 />
                 <span className="flex-1">
                   <span className="font-medium text-[var(--color-fg)]">
-                    Marketing
+                    {t("marketing")}
                   </span>
                   <span className="block text-[var(--neutral-400)] mt-0.5">
-                    Used for anonymous attribution to understand how visitors
-                    find the site. No personal data is shared with third
-                    parties.
+                    {t("marketingBody")}
                   </span>
                 </span>
               </label>
@@ -197,7 +193,7 @@ export function ConsentBanner() {
                   onClick={saveCustom}
                   className="rounded-lg bg-[var(--crimson-love)] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[var(--primary-600)]"
                 >
-                  Save Preferences
+                  {t("save")}
                 </button>
               </div>
             </div>

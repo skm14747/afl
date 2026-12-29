@@ -1,11 +1,34 @@
+import { getLocale } from "next-intl/server";
 import { KundliMatchingCalculator } from "./Calculator";
 import { EducationalSections } from "@/components/education/EducationalSections";
-import { kundliMatchingEducation } from "./education";
+import { kundliMatchingEducation, kundliMatchingEducationHi } from "./education";
+import { KundliMethodTables } from "./MethodTables";
+import { LocaleEducation } from "./LocaleEducation";
+import { getKundliCopy } from "./copy";
+import { Container } from "@/components/layout/Container";
+import { Footer } from "@/components/layout/Footer";
 
-export default function KundliMatchingPage() {
+export default async function KundliMatchingPage() {
+  const locale = await getLocale();
+  const copy = getKundliCopy(locale);
+
   return (
-    <KundliMatchingCalculator
-      educationalContent={<EducationalSections content={kundliMatchingEducation} />}
-    />
+    <>
+      <KundliMatchingCalculator copy={copy} locale={locale} />
+      <Container size="standard" className="pb-12 md:pb-16">
+        {locale === "hi" ? (
+          <>
+            <KundliMethodTables locale="hi" />
+            <LocaleEducation content={kundliMatchingEducationHi} />
+          </>
+        ) : (
+          <>
+            <KundliMethodTables locale="en" />
+            <EducationalSections content={kundliMatchingEducation} />
+          </>
+        )}
+      </Container>
+      <Footer />
+    </>
   );
 }

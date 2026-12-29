@@ -82,13 +82,105 @@ Comprehensive guide for each of the 12 zodiac signs covering love expression, st
 URL: https://www.astrologyforlove.com/kundli-matching
 Vedic (sidereal) marriage compatibility using the Lahiri Ayanamsa. Calculates 36 guna Ashtakoota matching, checks Mangal Dosha, and evaluates ten South Indian poruthams.
 
+## कुंडली मिलान
+URL: https://www.astrologyforlove.com/hi/kundli-milan
+Hindi kundli matching. Same Lahiri sidereal Ashtakoota, Mangal dosha, and ten porutham method as the English kundli page, with Hindi titles, tables, FAQ, and form labels.
+
 ## Weton Jodoh
 URL: https://www.astrologyforlove.com/weton-jodoh
 Javanese love compatibility from two birth dates. Each weton (5-day × 7-day cycle combination) carries a neptu value; the total maps to one of eight traditional compatibility labels.
 
+## Kalkulator Weton Jodoh
+URL: https://www.astrologyforlove.com/id/weton-jodoh
+Indonesian weton jodoh calculator. Converts two Gregorian dates to weekday and pasaran, sums neptu, divides by 8, and maps the remainder to Pegat, Ratu, Jodoh, Topo, Tinari, Padu, Sujanan, or Pesthi.
+
+## Zodiac Compatibility Hub
+URL: https://www.astrologyforlove.com/compatibility
+Index of all 78 unique Sun-sign combinations, with scores, element notes, and links to each pair essay.
+
 ## Sign Pair Compatibility
-URL: https://www.astrologyforlove.com/compatibility/{sign1}-and-{sign2}
-78 unique sign-pair pages covering every zodiac combination with detailed compatibility breakdowns.
+URL pattern: https://www.astrologyforlove.com/compatibility/{sign1}-and-{sign2}
+Canonical slugs are alphabetical (aries-and-leo, not leo-and-aries). Reverse slugs permanently redirect. Same-sign pages use aries-and-aries through pisces-and-pisces. Each page covers love, chemistry, friendship, conflict, growth, and practical advice. Sun-sign essays are educational sketches, not full-chart verdicts.
+
+## Guides
+URL: https://www.astrologyforlove.com/guides
+Educational love-astrology guides. Winning URLs for topics that previously also lived as overlapping blog posts.
+
+### Zodiac Compatibility Guide
+URL: https://www.astrologyforlove.com/guides/zodiac-compatibility-guide
+Elements, modalities, and Sun-sign aspects, plus what a compatibility score does not capture (Venus, Moon, Mars, house overlays, and full synastry).
+
+### Venus in Signs Guide
+URL: https://www.astrologyforlove.com/guides/venus-in-signs-guide
+Venus through all 12 signs, with love-style profiles and synastry notes.
+
+### Synastry Explained
+URL: https://www.astrologyforlove.com/guides/synastry-explained
+Planet-by-planet chart comparison, major and minor aspects, orb ranges, house overlays, and the limits of synastry.
+
+### Moon Signs and Emotional Needs
+URL: https://www.astrologyforlove.com/guides/moon-signs-emotional-needs
+Emotional needs for all 12 Moon signs and how Moon compatibility works in relationships.
+
+### Marriage Astrology
+URL: https://www.astrologyforlove.com/guides/marriage-astrology-guide
+7th house, Saturn, Venus, and timing indicators for commitment.
+
+### Soulmate Signs
+URL: https://www.astrologyforlove.com/guides/soulmate-signs-astrology
+Chart markers associated with soul-level connection, including nodal and Vertex themes.
+
+### Twin Flame Astrology
+URL: https://www.astrologyforlove.com/guides/twin-flame-astrology
+Mirror aspects, nodal contacts, Pluto intensity, Vertex contacts, and explicit caveats about what the chart does not prove.
+
+### Venus-Mars Chemistry
+URL: https://www.astrologyforlove.com/guides/venus-mars-chemistry
+Conjunction, trine, sextile, square, and opposition examples, plus which person's Venus contacts which person's Mars.
+
+### Composite vs Synastry
+URL: https://www.astrologyforlove.com/guides/composite-vs-synastry
+When to use synastry, the midpoint composite, and the Davison chart, including transit differences.
+
+### Guna Milan Explained
+URL: https://www.astrologyforlove.com/guides/guna-milan-explained
+Ashtakoota matching with per-koota point values and scoring rules, Mangal Dosha, and limits of the 36-point score.
+
+### Love Languages and Astrology
+URL: https://www.astrologyforlove.com/guides/love-languages-and-astrology
+How Venus, Moon, and Mars map to the five love languages.
+
+### Moon Phases and Love
+URL: https://www.astrologyforlove.com/guides/moon-phases-love
+The monthly eight-phase cycle, eight natal birth-phase profiles, and phase compatibility patterns.
+
+### Saturn and Commitment
+URL: https://www.astrologyforlove.com/guides/saturn-and-commitment
+Natal Saturn, Saturn-Sun/Moon/Venus synastry detail, Saturn returns, and how each person experiences a Saturn contact.
+
+### Breakup Astrology
+URL: https://www.astrologyforlove.com/guides/breakup-astrology
+Saturn, Pluto, Uranus, Neptune, and eclipse transits with specific natal contacts, plus what ex-compatibility charts show.
+
+### Numerology Love Guide
+URL: https://www.astrologyforlove.com/guides/numerology-love-guide
+Life Path numbers 1-9 and master numbers 11, 22, and 33 in relationships.
+
+## Blog
+URL: https://www.astrologyforlove.com/blog
+Remaining unique essays. Overlapping how-to posts redirect to the matching guide.
+
+### Elements in Love
+URL: https://www.astrologyforlove.com/blog/elements-in-love
+How Fire, Earth, Air, and Water shape relationship rhythm.
+
+### Attachment Styles and Astrology
+URL: https://www.astrologyforlove.com/blog/attachment-styles-astrology
+Secure, anxious, and avoidant attachment mapped to Moon, Venus, Saturn, and 4th house factors.
+
+### Mars in Signs Guide
+URL: https://www.astrologyforlove.com/blog/mars-in-signs-guide
+Mars through the 12 signs: desire, conflict, and passion.
 
 ---
 

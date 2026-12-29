@@ -1,5 +1,5 @@
-import { notFound } from "next/navigation";
-import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { notFound, permanentRedirect } from "next/navigation";
+import { BLOG_TO_GUIDE, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
@@ -8,7 +8,11 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { ChevronRight, Calendar, Clock } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import type { Metadata } from "next";
-import { locales, defaultLocale, localePublicationStatus } from "@/i18n/locales";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 
 const SITE = "https://www.astrologyforlove.com";
 
@@ -19,22 +23,21 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, locale } = await params;
+  const guideSlug = BLOG_TO_GUIDE[slug];
+  if (guideSlug) {
+    permanentRedirect(
+      locale === "en" ? `/guides/${guideSlug}` : `/${locale}/guides/${guideSlug}`,
+    );
+  }
   const post = getPostBySlug(slug);
   if (!post) return { title: "Post Not Found" };
 
-  const canonical = `${SITE}/blog/${slug}`;
-  const languages: Record<string, string> = {};
-  for (const l of locales) {
-    if (localePublicationStatus[l] === "published") {
-      languages[l] = l === defaultLocale
-        ? `${SITE}/blog/${slug}`
-        : `${SITE}/${l}/blog/${slug}`;
-    }
-  }
-  languages["x-default"] = canonical;
+  const href = `/blog/${slug}`;
+  const canonical = canonicalForLocaleRoute(locale, href);
+  const languages = buildHreflangLanguages(href);
 
   return {
     title: post.frontmatter.title,
@@ -49,6 +52,7 @@ export async function generateMetadata({
       url: canonical,
       siteName: "AstrologyForLove",
       type: "article",
+      locale: ogLocaleForRoute(locale, href),
       publishedTime: post.frontmatter.publishedAt,
       ...(post.frontmatter.updatedAt
         ? { modifiedTime: post.frontmatter.updatedAt }
@@ -133,9 +137,15 @@ const mdxComponents = {
 export default async function BlogPostPage({
   params,
 }: {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ slug: string; locale: string }>;
 }) {
-  const { slug } = await params;
+  const { slug, locale } = await params;
+  const guideSlug = BLOG_TO_GUIDE[slug];
+  if (guideSlug) {
+    permanentRedirect(
+      locale === "en" ? `/guides/${guideSlug}` : `/${locale}/guides/${guideSlug}`,
+    );
+  }
   const post = getPostBySlug(slug);
   if (!post) notFound();
 

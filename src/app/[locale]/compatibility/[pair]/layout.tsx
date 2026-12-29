@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
 import {
   parsePairSlug,
   SIGN_DISPLAY,
   allPairSlugs,
   calculatePairScore,
 } from "@/lib/sign-pairs";
-import { locales, defaultLocale, localePublicationStatus } from "@/i18n/locales";
+import { pairPagePath, resolvePairParam } from "@/lib/pair-routing";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 
 export function generateStaticParams() {
   return allPairSlugs().map((pair) => ({ pair }));
@@ -16,7 +22,7 @@ export async function generateMetadata({
 }: {
   params: Promise<{ pair: string; locale: string }>;
 }): Promise<Metadata> {
-  const { pair } = await params;
+  const { pair, locale } = await params;
   const parsed = parsePairSlug(pair);
 
   if (!parsed) {
@@ -35,16 +41,11 @@ export async function generateMetadata({
 
   const description = `Are ${d1.name} and ${d2.name} compatible? ${d1.element} meets ${d2.element} in a ${scores.aspectName.toLowerCase()} aspect. Overall score: ${scores.overall}%. Free compatibility breakdown with strengths, growth areas, and deeper tools.`;
 
-  const canonical = `https://www.astrologyforlove.com/compatibility/${pair}`;
-  const languages: Record<string, string> = {};
-  for (const l of locales) {
-    if (localePublicationStatus[l] === "published") {
-      languages[l] = l === defaultLocale
-        ? canonical
-        : `https://www.astrologyforlove.com/${l}/compatibility/${pair}`;
-    }
-  }
-  languages["x-default"] = canonical;
+  const resolved = resolvePairParam(pair);
+  const canonicalSlug = resolved?.canonical ?? pair;
+  const href = `/compatibility/${canonicalSlug}`;
+  const canonical = canonicalForLocaleRoute(locale, href);
+  const languages = buildHreflangLanguages(href);
 
   return {
     title,
@@ -59,7 +60,7 @@ export async function generateMetadata({
       url: canonical,
       siteName: "AstrologyForLove",
       type: "website",
-      locale: "en_US",
+      locale: ogLocaleForRoute(locale, href),
       images: [
         {
           url: "https://www.astrologyforlove.com/opengraph-image",
@@ -78,10 +79,18 @@ export async function generateMetadata({
   };
 }
 
-export default function SignPairLayout({
+export default async function SignPairLayout({
   children,
+  params,
 }: {
   children: React.ReactNode;
+  params: Promise<{ pair: string; locale: string }>;
 }) {
+  const { pair, locale } = await params;
+  const resolved = resolvePairParam(pair);
+  if (!resolved) notFound();
+  if (resolved.needsRedirect) {
+    permanentRedirect(pairPagePath(locale, resolved.canonical));
+  }
   return children;
 }

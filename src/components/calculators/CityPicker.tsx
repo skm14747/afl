@@ -9,9 +9,22 @@ interface CityPickerProps {
   onChange: (details: Partial<BirthDetails>) => void;
   error?: string;
   required?: boolean;
+  label?: string;
+  placeholder?: string;
+  emptyLabel?: string;
+  inputId?: string;
 }
 
-export function CityPicker({ value, onChange, error, required }: CityPickerProps) {
+export function CityPicker({
+  value,
+  onChange,
+  error,
+  required,
+  label = "Place of birth",
+  placeholder = "Search a city",
+  emptyLabel = "No matching city in the bundled list.",
+  inputId = "birth-city",
+}: CityPickerProps) {
   const [query, setQuery] = useState(
     value.latitude != null && value.timeZone ? "" : "",
   );
@@ -35,17 +48,17 @@ export function CityPicker({ value, onChange, error, required }: CityPickerProps
 
   return (
     <div className="flex flex-col gap-1.5 relative">
-      <label htmlFor="birth-city" className="text-sm font-medium text-[var(--color-fg)]">
-        Place of birth{required ? "" : ""}
+      <label htmlFor={inputId} className="text-sm font-medium text-[var(--color-fg)]">
+        {label}{required ? "" : ""}
       </label>
       <input
-        id="birth-city"
+        id={inputId}
         role="combobox"
         aria-expanded={open}
-        aria-controls="birth-city-list"
+        aria-controls={`${inputId}-list`}
         aria-autocomplete="list"
         value={query}
-        placeholder="Search a city"
+        placeholder={placeholder}
         onChange={(event) => {
           setQuery(event.target.value);
           setOpen(true);
@@ -55,7 +68,7 @@ export function CityPicker({ value, onChange, error, required }: CityPickerProps
       />
       {open && (
         <ul
-          id="birth-city-list"
+          id={`${inputId}-list`}
           role="listbox"
           className="absolute z-20 top-full mt-1 w-full max-h-52 overflow-auto bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-md)]"
         >
@@ -73,7 +86,7 @@ export function CityPicker({ value, onChange, error, required }: CityPickerProps
             </li>
           ))}
           {matches.length === 0 && (
-            <li className="px-3 py-2 text-sm text-[var(--color-muted-fg)]">No matching city in the bundled list.</li>
+            <li className="px-3 py-2 text-sm text-[var(--color-muted-fg)]">{emptyLabel}</li>
           )}
         </ul>
       )}

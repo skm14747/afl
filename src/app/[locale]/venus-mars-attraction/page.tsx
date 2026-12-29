@@ -1,11 +1,12 @@
 import { VenusMarsAttractionCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { venusMarsEducation } from "./education";
 
 export default function VenusMarsAttractionPage() {
   return (
-    <VenusMarsAttractionCalculator
-      educationalContent={<EducationalSections content={venusMarsEducation} />}
-    />
+    <>
+      <VenusMarsAttractionCalculator />
+      <ToolEducationFooter content={venusMarsEducation} />
+    </>
   );
 }

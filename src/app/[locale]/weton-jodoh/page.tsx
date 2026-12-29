@@ -1,11 +1,34 @@
+import { getLocale } from "next-intl/server";
 import { WetonJodohCalculator } from "./Calculator";
 import { EducationalSections } from "@/components/education/EducationalSections";
-import { wetonJodohEducation } from "./education";
+import { wetonJodohEducation, wetonJodohEducationId } from "./education";
+import { WetonMethodTables } from "./MethodTables";
+import { LocaleEducation } from "./LocaleEducation";
+import { getWetonCopy } from "./copy";
+import { Container } from "@/components/layout/Container";
+import { Footer } from "@/components/layout/Footer";
 
-export default function WetonJodohPage() {
+export default async function WetonJodohPage() {
+  const locale = await getLocale();
+  const copy = getWetonCopy(locale);
+
   return (
-    <WetonJodohCalculator
-      educationalContent={<EducationalSections content={wetonJodohEducation} />}
-    />
+    <>
+      <WetonJodohCalculator copy={copy} locale={locale} />
+      <Container size="standard" className="pb-12 md:pb-16">
+        {locale === "id" ? (
+          <>
+            <WetonMethodTables locale="id" />
+            <LocaleEducation content={wetonJodohEducationId} />
+          </>
+        ) : (
+          <>
+            <WetonMethodTables locale="en" />
+            <EducationalSections content={wetonJodohEducation} />
+          </>
+        )}
+      </Container>
+      <Footer />
+    </>
   );
 }

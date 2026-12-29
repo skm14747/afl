@@ -1,11 +1,12 @@
 import { SoulmateCalculatorWidget } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { soulmateEducation } from "./education";
 
 export default function SoulmateCalculatorPage() {
   return (
-    <SoulmateCalculatorWidget
-      educationalContent={<EducationalSections content={soulmateEducation} />}
-    />
+    <>
+      <SoulmateCalculatorWidget />
+      <ToolEducationFooter content={soulmateEducation} />
+    </>
   );
 }

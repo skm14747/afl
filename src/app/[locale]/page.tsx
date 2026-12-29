@@ -32,7 +32,11 @@ import {
 } from "lucide-react";
 import { getPathname, Link } from "@/i18n/navigation";
 import { defaultLocale, type Locale } from "@/i18n/locales";
-import { buildHreflangLanguages } from "@/lib/seo";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  ogLocaleForRoute,
+} from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 
 /** Page component reads params for setRequestLocale + JSON-LD canonical. */
@@ -44,41 +48,45 @@ const HOME_TITLE = "Love Astrology & Zodiac Compatibility | AstrologyForLove";
 const HOME_DESCRIPTION =
   "Check zodiac compatibility for love, a soulmate, or marriage. Free Venus, Moon, and birth-chart tools calculate real planetary positions in your browser.";
 
-const HOME_CANONICAL = new URL(
-  getPathname({ locale: defaultLocale, href: "/" }),
-  SITE
-).toString();
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const canonical = canonicalForLocaleRoute(locale, "/");
 
-export const metadata: Metadata = {
-  title: { absolute: HOME_TITLE },
-  description: HOME_DESCRIPTION,
-  alternates: {
-    canonical: HOME_CANONICAL,
-    languages: buildHreflangLanguages("/"),
-  },
-  openGraph: {
-    title: HOME_TITLE,
+  return {
+    title: { absolute: HOME_TITLE },
     description: HOME_DESCRIPTION,
-    url: HOME_CANONICAL,
-    siteName: "AstrologyForLove",
-    type: "website",
-    locale: "en_US",
-    images: [
-      {
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        alt: "AstrologyForLove — Free Zodiac Compatibility Calculators",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: HOME_TITLE,
-    description: HOME_DESCRIPTION,
-    images: ["/opengraph-image"],
-  },
-};
+    alternates: {
+      canonical,
+      languages: buildHreflangLanguages("/"),
+    },
+    openGraph: {
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      url: canonical,
+      siteName: "AstrologyForLove",
+      type: "website",
+      locale: ogLocaleForRoute(locale, "/"),
+      images: [
+        {
+          url: "/opengraph-image",
+          width: 1200,
+          height: 630,
+          alt: "AstrologyForLove — Free Zodiac Compatibility Calculators",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: HOME_TITLE,
+      description: HOME_DESCRIPTION,
+      images: ["/opengraph-image"],
+    },
+  };
+}
 
 const tools: Array<{
   title: string;
@@ -675,7 +683,7 @@ export default async function HomePage({
             </div>
             <div className="text-center mt-8">
               <Link
-                href="/love-compatibility"
+                href="/compatibility"
                 className="inline-flex items-center gap-2 text-sm font-medium text-[var(--crimson-love)] hover:underline"
               >
                 View all 78 sign pairings

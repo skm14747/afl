@@ -1,5 +1,12 @@
 import { Link } from "@/i18n/navigation";
-import { getPostsByTool, type BlogPostMeta } from "@/lib/blog";
+import {
+  BLOG_TO_GUIDE,
+  getPostBySlug,
+  getPostsByTool,
+  REDIRECTED_BLOG_SLUGS,
+} from "@/lib/blog";
+import { getGuideBySlug } from "@/lib/editorial-content";
+import { getToolById } from "@/lib/tool-registry";
 import {
   BookOpen,
   Lightbulb,
@@ -21,6 +28,23 @@ export interface EducationalContent {
     title?: string;
     paragraphs: string[];
   };
+  extraSections?: {
+    title: string;
+    paragraphs?: string[];
+    table?: {
+      caption?: string;
+      headers: string[];
+      rows: string[][];
+    };
+  }[];
+}
+
+interface RelatedReadingItem {
+  key: string;
+  href: string;
+  kicker: string;
+  title: string;
+  description: string;
 }
 
 function SectionHeading({
@@ -49,8 +73,78 @@ function SectionHeading({
   );
 }
 
-function RelatedPosts({ posts }: { posts: BlogPostMeta[] }) {
-  if (posts.length === 0) return null;
+function getRelatedReading(toolId: string): RelatedReadingItem[] {
+  const items: RelatedReadingItem[] = [];
+  const seen = new Set<string>();
+
+  const pushGuide = (slug: string) => {
+    if (seen.has(`guide:${slug}`)) return;
+    const guide = getGuideBySlug(slug);
+    if (!guide) return;
+    seen.add(`guide:${slug}`);
+    items.push({
+      key: `guide:${slug}`,
+      href: `/guides/${slug}`,
+      kicker: "Guide",
+      title: guide.title,
+      description: guide.metaDescription,
+    });
+  };
+
+  const pushBlog = (
+    slug: string,
+    title: string,
+    description: string,
+    category: string,
+  ) => {
+    if (seen.has(`blog:${slug}`) || REDIRECTED_BLOG_SLUGS.has(slug)) return;
+    seen.add(`blog:${slug}`);
+    items.push({
+      key: `blog:${slug}`,
+      href: `/blog/${slug}`,
+      kicker: category,
+      title,
+      description,
+    });
+  };
+
+  const tool = getToolById(toolId);
+  for (const slug of tool?.relatedEditorial ?? []) {
+    if (getGuideBySlug(slug)) {
+      pushGuide(slug);
+      continue;
+    }
+    const redirectedGuideSlug = BLOG_TO_GUIDE[slug];
+    if (redirectedGuideSlug) {
+      pushGuide(redirectedGuideSlug);
+      continue;
+    }
+    if (REDIRECTED_BLOG_SLUGS.has(slug)) continue;
+    const post = getPostBySlug(slug);
+    if (post) {
+      pushBlog(
+        post.slug,
+        post.frontmatter.title,
+        post.frontmatter.description,
+        post.frontmatter.category,
+      );
+    }
+  }
+
+  for (const post of getPostsByTool(toolId)) {
+    pushBlog(
+      post.slug,
+      post.frontmatter.title,
+      post.frontmatter.description,
+      post.frontmatter.category,
+    );
+  }
+
+  return items;
+}
+
+function RelatedReading({ items }: { items: RelatedReadingItem[] }) {
+  if (items.length === 0) return null;
   return (
     <section className="mt-16">
       <SectionHeading
@@ -59,20 +153,20 @@ function RelatedPosts({ posts }: { posts: BlogPostMeta[] }) {
         Related Reading
       </SectionHeading>
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {posts.map((post) => (
+        {items.map((item) => (
           <Link
-            key={post.slug}
-            href={`/blog/${post.slug}` as never}
+            key={item.key}
+            href={item.href as never}
             className="group block rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] bg-[var(--color-surface)]/50 p-5 transition-all hover:border-[var(--cosmic-rose)]/40 hover:shadow-[var(--shadow-md)]"
           >
             <span className="text-[10px] uppercase tracking-[0.15em] font-semibold text-[var(--cosmic-rose)] mb-2 block">
-              {post.frontmatter.category}
+              {item.kicker}
             </span>
             <h3 className="text-[0.95rem] font-medium leading-snug group-hover:text-[var(--crimson-love)] transition-colors mb-2">
-              {post.frontmatter.title}
+              {item.title}
             </h3>
             <p className="text-xs text-[var(--color-muted-fg)] leading-relaxed line-clamp-2">
-              {post.frontmatter.description}
+              {item.description}
             </p>
             <span className="inline-flex items-center gap-1 text-xs text-[var(--cosmic-rose)] mt-3 group-hover:gap-2 transition-all">
               Read more <ArrowRight className="w-3 h-3" />
@@ -89,7 +183,7 @@ export function EducationalSections({
 }: {
   content: EducationalContent;
 }) {
-  const relatedPosts = getPostsByTool(content.toolId);
+  const relatedReading = getRelatedReading(content.toolId);
 
   return (
     <div className="mt-16 max-w-3xl mx-auto space-y-16">
@@ -154,8 +248,66 @@ export function EducationalSections({
         </div>
       </section>
 
-      {/* Related Reading — dynamically sourced from blog posts */}
-      <RelatedPosts posts={relatedPosts} />
+      {content.extraSections?.map((section) => (
+        <section key={section.title}>
+          <SectionHeading
+            icon={<Stars className="w-4 h-4 text-[var(--cosmic-rose)]" />}
+          >
+            {section.title}
+          </SectionHeading>
+          {section.paragraphs && (
+            <div className="space-y-4 mb-5">
+              {section.paragraphs.map((p, i) => (
+                <p
+                  key={i}
+                  className="text-[var(--color-muted-fg)] leading-[1.8] text-[0.95rem]"
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+          )}
+          {section.table && (
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse border border-[var(--color-border-subtle)]">
+                {section.table.caption && (
+                  <caption className="caption-bottom mt-2 text-xs text-[var(--color-muted-fg)] text-left">
+                    {section.table.caption}
+                  </caption>
+                )}
+                <thead>
+                  <tr>
+                    {section.table.headers.map((header) => (
+                      <th
+                        key={header}
+                        className="border border-[var(--color-border-subtle)] bg-[var(--color-muted)]/50 px-3 py-2 text-left font-medium"
+                      >
+                        {header}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.table.rows.map((row, rowIndex) => (
+                    <tr key={rowIndex}>
+                      {row.map((cell, cellIndex) => (
+                        <td
+                          key={cellIndex}
+                          className="border border-[var(--color-border-subtle)] px-3 py-2 text-[var(--color-muted-fg)]"
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      ))}
+
+      <RelatedReading items={relatedReading} />
     </div>
   );
 }

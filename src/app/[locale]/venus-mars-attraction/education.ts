@@ -4,24 +4,65 @@ export const venusMarsEducation: EducationalContent = {
   toolId: "venus-mars-attraction",
   howItWorks: {
     paragraphs: [
-      "This calculator finds Venus and Mars positions for two people, then analyses the cross-chart contacts: Person A's Venus to Person B's Mars, and vice versa. These four points form the core attraction axis in synastry.",
-      "Scores cover romantic attraction (Venus–Venus contacts), physical chemistry (Venus–Mars contacts), desire alignment (Mars–Mars contacts), and overall magnetic pull. The tool uses real ephemeris positions from astronomy-engine.",
-      "The aspect between Venus and Mars (conjunction, trine, square, opposition, sextile) determines the quality of the attraction — whether it flows easily, creates tension-driven magnetism, or burns with volatile intensity.",
+      "This calculator builds two tropical natal charts and inspects Venus and Mars contacts. The core question is directional: Person A’s Venus to Person B’s Mars, and Person B’s Venus to Person A’s Mars. Those two lines are not the same. One direction can be a tight trine while the other sits outside orb.",
+      "After calculation the page prints both directions with the angular separation and, when a major aspect is in orb, the aspect name and orb. It also lists Venus–Venus and Mars–Mars contacts when they fall inside the standard major orbs. There is no single chemistry percentage. The reading is the contact list.",
+      "FAQ copy is on the page before you calculate, so the method is visible on first paint. Birth time is optional. Venus and Mars signs rarely change during a day. Degrees still improve when time is known, and orbs are degree measurements. City is optional; Venus and Mars longitudes do not need the Ascendant.",
+      "If no Venus–Mars aspect is in orb, the page still shows the raw separations for both directions. If Venus–Venus and Mars–Mars are also quiet, it says so. Attraction can travel through Moon, Sun–Venus, or house overlays, which Synastry Chart lists.",
     ],
   },
   whatThisTellsYou: {
     points: [
-      { heading: "Venus–Mars chemistry", body: "The Venus–Mars aspect between charts is the primary indicator of romantic and sexual chemistry. A conjunction or trine creates effortless attraction. A square creates friction-fueled desire. An opposition creates magnetic polarity." },
-      { heading: "Venus–Venus harmony", body: "Venus–Venus aspects describe shared aesthetic and romantic values. When both Venus signs harmonize, the couple enjoys similar pleasures and expresses love in compatible ways." },
-      { heading: "Mars–Mars dynamics", body: "Mars–Mars aspects describe how two people's assertive and sexual energies interact. Harmonious Mars contacts create easy physical rapport. Challenging ones create competitive or combative dynamics." },
-      { heading: "Attraction sustainability", body: "The tool distinguishes between initial spark (often Mars-driven) and sustained attraction (often Venus-driven). Some combinations ignite instantly but cool quickly; others build slowly and deepen over time." },
+      {
+        heading: "A’s Venus to B’s Mars",
+        body: "This direction describes how Person B’s pursuit meets Person A’s affection style. A flowing aspect often feels like B wants what A naturally offers. The page prints the name, orb, and raw separation even when the aspect is outside orb.",
+      },
+      {
+        heading: "B’s Venus to A’s Mars",
+        body: "The reverse direction can differ. Mutual Venus–Mars contacts are louder than a one-way contact. The result always shows both lines.",
+      },
+      {
+        heading: "Orb",
+        body: "Orb is the distance from the exact aspect. Conjunction and opposition allow 8°. Trine allows 8°. Square allows 7°. Sextile allows 6°. Tighter is stronger.",
+      },
+      {
+        heading: "Venus–Venus and Mars–Mars",
+        body: "Venus–Venus describes shared taste. Mars–Mars describes shared drive and conflict tempo. They support the chemistry picture when the cross-aspects are quiet. Those cards come from the full synastry aspect list.",
+      },
+      {
+        heading: "Hard aspects",
+        body: "Squares and oppositions are tense, not forbidden. Many couples report strong attraction with a Venus–Mars square. The page describes friction without calling it a failure. A conjunction is treated as intense and magnetic, neither simply harmonious nor simply tense.",
+      },
     ],
   },
   astrologyBehindIt: {
     paragraphs: [
-      "Venus and Mars are the two planets most directly associated with love and desire in astrology. Venus represents the receptive, magnetic principle — what draws you in. Mars represents the active, pursuing principle — what drives you to act on desire.",
-      "In synastry, the Venus–Mars interplay is considered the most reliable indicator of romantic and sexual compatibility. When one person's Venus conjuncts or trines the other's Mars, the attraction tends to be mutual and naturally expressed. When these planets square or oppose, the attraction is present but complicated by friction.",
-      "Traditional astrology assigns Venus as the ruler of Taurus (sensual love) and Libra (romantic partnership), and Mars as the ruler of Aries (pursuit) and traditional ruler of Scorpio (sexual depth). The signs these planets occupy in each chart add specificity to the attraction dynamic.",
+      "Venus is the receptive, magnetic principle: what you find beautiful and how you bond. Mars is the pursuing principle: how you act on desire. Cross-aspects between them are the classical synastry signature of romantic and physical chemistry.",
+      "Direction matters because each person has both planets. A chart comparison that only said “Venus–Mars exists” would hide which person is the Venus and which is the Mars in that contact.",
+      "This page does not score the whole relationship. Moon contacts, Saturn contacts, and the Ascendant are out of scope here. Use Synastry Chart or Birth Chart Compatibility for those.",
+      "Tropical degrees are used. The orbs match the rest of the Western tools on this site so a 2.1° trine means the same thing on every page.",
     ],
   },
+  extraSections: [
+    {
+      title: "Major orbs used for Venus and Mars contacts",
+      table: {
+        headers: ["Aspect", "Angle", "Orb"],
+        rows: [
+          ["Conjunction", "0°", "8°"],
+          ["Sextile", "60°", "6°"],
+          ["Square", "90°", "7°"],
+          ["Trine", "120°", "8°"],
+          ["Opposition", "180°", "8°"],
+        ],
+      },
+    },
+    {
+      title: "How the overall chemistry note is chosen",
+      paragraphs: [
+        "If two or more Venus–Mars cross-aspects appear, the note calls the signature unusually strong. If exactly one Venus–Mars contact appears, the note says there is a clear line of attraction and other aspects decide the daily texture. If only Venus–Venus or Mars–Mars contacts appear, the note says chemistry may build through shared taste or shared energy rather than instant magnetism.",
+        "If none of those contacts sit inside orb, the note still names both Venus signs and both Mars signs. That is a placement summary, not a claim that attraction is absent. The directional lines above the note still print the raw separations.",
+        "Minor aspects such as semisextile and quincunx are not used on this page. A 32° separation is reported as separation only, not as a named chemistry aspect.",
+      ],
+    },
+  ],
 };

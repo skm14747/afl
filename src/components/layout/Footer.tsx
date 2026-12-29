@@ -31,32 +31,32 @@ export function Footer() {
     {
       title: t("explore"),
       links: [
-        { label: "Blog", href: "/blog" as const },
-        { label: "Compatibility Guide", href: "/compatibility" as const },
+        { label: t("blog"), href: "/blog" as const },
+        { label: t("compatibilityGuide"), href: "/compatibility" as const },
         { label: t("zodiacGuide"), href: "/zodiac-love" as const },
         { label: t("risingSign"), href: "/rising-sign-compatibility" as const },
         { label: t("exCompat"), href: "/ex-compatibility" as const },
-        { label: "Love Language", href: "/love-language-calculator" as const },
-        { label: "Relationship Patterns", href: "/relationship-pattern-analyzer" as const },
-        { label: "Relationship Forecast", href: "/relationship-forecast" as const },
-        { label: "Composite Chart", href: "/composite-chart" as const },
-        { label: "Kundli Matching", href: "/kundli-matching" as const },
-        { label: "Synastry Chart", href: "/synastry-chart" as const },
-        { label: "Moon Phase Soulmate", href: "/moon-phase-soulmate" as const },
-        { label: "Mars Sign Compatibility", href: "/mars-sign-compatibility" as const },
-        { label: "Venus–Mars Attraction", href: "/venus-mars-attraction" as const },
-        { label: "Weton Jodoh", href: "/weton-jodoh" as const },
+        { label: t("loveLanguage"), href: "/love-language-calculator" as const },
+        { label: t("relationshipPatterns"), href: "/relationship-pattern-analyzer" as const },
+        { label: t("relationshipForecast"), href: "/relationship-forecast" as const },
+        { label: t("composite"), href: "/composite-chart" as const },
+        { label: t("kundli"), href: "/kundli-matching" as const },
+        { label: t("synastry"), href: "/synastry-chart" as const },
+        { label: t("moonPhase"), href: "/moon-phase-soulmate" as const },
+        { label: t("marsCompat"), href: "/mars-sign-compatibility" as const },
+        { label: t("venusMars"), href: "/venus-mars-attraction" as const },
+        { label: t("weton"), href: "/weton-jodoh" as const },
       ],
     },
     {
-      title: "Guides",
+      title: t("guides"),
       links: [
-        { label: "Zodiac Compatibility Guide", href: "/guides/zodiac-compatibility-guide" as never },
-        { label: "Venus in Signs Guide", href: "/guides/venus-in-signs-guide" as never },
-        { label: "Synastry Explained", href: "/guides/synastry-explained" as never },
-        { label: "Moon Signs & Emotions", href: "/guides/moon-signs-emotional-needs" as never },
-        { label: "Marriage Astrology", href: "/guides/marriage-astrology-guide" as never },
-        { label: "All Guides →", href: "/guides" as never },
+        { label: t("zodiacCompatGuide"), href: "/guides/zodiac-compatibility-guide" as never },
+        { label: t("venusInSignsGuide"), href: "/guides/venus-in-signs-guide" as never },
+        { label: t("synastryExplained"), href: "/guides/synastry-explained" as never },
+        { label: t("moonSignsEmotions"), href: "/guides/moon-signs-emotional-needs" as never },
+        { label: t("marriageAstrology"), href: "/guides/marriage-astrology-guide" as never },
+        { label: t("allGuides"), href: "/guides" as never },
       ],
     },
   ];
@@ -111,16 +111,16 @@ export function Footer() {
             </p>
             <div className="flex items-center gap-6">
               <Link href="/about" className="text-xs text-[var(--neutral-400)] hover:text-[var(--blush-pink)] transition-colors">
-                About
+                {t("about")}
               </Link>
               <Link href="/privacy" className="text-xs text-[var(--neutral-400)] hover:text-[var(--blush-pink)] transition-colors">
-                Privacy
+                {t("privacy")}
               </Link>
               <Link href="/terms" className="text-xs text-[var(--neutral-400)] hover:text-[var(--blush-pink)] transition-colors">
-                Terms
+                {t("terms")}
               </Link>
               <Link href="/contact" className="text-xs text-[var(--neutral-400)] hover:text-[var(--blush-pink)] transition-colors">
-                Contact
+                {t("contact")}
               </Link>
             </div>
             <p

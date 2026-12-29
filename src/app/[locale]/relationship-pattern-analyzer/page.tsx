@@ -1,11 +1,12 @@
 import { RelationshipPatternAnalyzerCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { relationshipPatternEducation } from "./education";
 
 export default function RelationshipPatternAnalyzerPage() {
   return (
-    <RelationshipPatternAnalyzerCalculator
-      educationalContent={<EducationalSections content={relationshipPatternEducation} />}
-    />
+    <>
+      <RelationshipPatternAnalyzerCalculator />
+      <ToolEducationFooter content={relationshipPatternEducation} />
+    </>
   );
 }

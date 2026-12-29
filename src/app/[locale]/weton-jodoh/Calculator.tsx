@@ -10,10 +10,19 @@ import {
 } from "@/components/calculators/ResultsSection";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
+import { Link } from "@/i18n/navigation";
 import { wetonFromDate, jodohFromNeptu, type WetonDay, type JodohResult } from "@/lib/weton";
 import { Heart, Moon } from "lucide-react";
+import { fillTemplate, localizeJodohDescription, type WetonCopy } from "./copy";
 
-export function WetonJodohCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function WetonJodohCalculator({
+  copy,
+  locale,
+}: {
+  copy: WetonCopy;
+  locale: string;
+}) {
+  const localized = locale === "id";
   const [dateA, setDateA] = useState("");
   const [dateB, setDateB] = useState("");
   const [result, setResult] = useState<{
@@ -26,14 +35,14 @@ export function WetonJodohCalculator({ educationalContent }: { educationalConten
 
   const handleCalculate = () => {
     if (!dateA || !dateB) {
-      setError("Both birth dates are required.");
+      setError(copy.needDates);
       return;
     }
     setError("");
     const dA = new Date(dateA + "T00:00:00Z");
     const dB = new Date(dateB + "T00:00:00Z");
     if (isNaN(dA.getTime()) || isNaN(dB.getTime())) {
-      setError("One of the dates is not valid.");
+      setError(copy.invalidDate);
       return;
     }
     const wetonA = wetonFromDate(dA);
@@ -43,31 +52,38 @@ export function WetonJodohCalculator({ educationalContent }: { educationalConten
     setResult({ wetonA, wetonB, jodoh, total });
   };
 
+  const faqs = [
+    { question: copy.faq1q, answer: copy.faq1a },
+    { question: copy.faq2q, answer: copy.faq2a },
+    { question: copy.faq3q, answer: copy.faq3a },
+    { question: copy.faq4q, answer: copy.faq4a },
+    { question: copy.faq5q, answer: copy.faq5a },
+    { question: copy.faq6q, answer: copy.faq6a },
+  ];
+
+  const related = [
+    { title: copy.relatedLove, description: copy.relatedLoveDesc, href: "/love-compatibility" },
+    { title: copy.relatedKundli, description: copy.relatedKundliDesc, href: "/kundli-matching" },
+  ];
+
   return (
     <CalculatorShell
-      title="Weton Jodoh"
-      subtitle="Javanese Love Match"
-      description="A Javanese cultural reading from two birth dates. The weton is your weekday plus market day; the neptu total maps to one of eight traditional labels."
+      title={copy.title}
+      subtitle={copy.subtitle}
+      description={copy.description}
       icon={<Moon className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
-        <p className="text-[var(--color-muted-fg)] leading-relaxed">
-          In Javanese tradition, every birth date carries a weton — the combination of the
-          seven-day week (saptawara) and the five-day market cycle (pancawara). Each day has a
-          neptu value. When two people's neptu are added together, the total maps to a jodoh label
-          that describes the quality of the match.
-        </p>
-        <p className="text-xs text-[var(--color-muted-fg)] mt-3">
-          This is a cultural reading passed down through the primbon tradition. It is not a verdict
-          on a relationship and not a substitute for communication and commitment.
-        </p>
+        <p className="text-[var(--color-muted-fg)] leading-relaxed">{copy.intro}</p>
+        <p className="text-xs text-[var(--color-muted-fg)] mt-3">{copy.disclaimer}</p>
       </div>
 
       <div className="max-w-md mx-auto">
         <Card variant="default" padding="lg">
           <div className="space-y-5">
             <div>
-              <label className="block text-sm font-medium mb-1">Person A — birth date</label>
+              <label className="block text-sm font-medium mb-1">{copy.personA}</label>
               <input
                 type="date"
                 value={dateA}
@@ -76,7 +92,7 @@ export function WetonJodohCalculator({ educationalContent }: { educationalConten
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1">Person B — birth date</label>
+              <label className="block text-sm font-medium mb-1">{copy.personB}</label>
               <input
                 type="date"
                 value={dateB}
@@ -87,7 +103,7 @@ export function WetonJodohCalculator({ educationalContent }: { educationalConten
             {error && <p className="text-sm text-[var(--cosmic-rose)]">{error}</p>}
             <div className="flex justify-center">
               <Button variant="primary" size="lg" onClick={handleCalculate} icon={<Heart className="w-4 h-4" />}>
-                Hitung jodoh
+                {copy.calculate}
               </Button>
             </div>
           </div>
@@ -95,109 +111,120 @@ export function WetonJodohCalculator({ educationalContent }: { educationalConten
       </div>
 
       {result && (
+        <ResultsSection title={copy.resultsTitle}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
+            <Card variant="default" padding="md">
+              <p className="font-semibold mb-1 text-sm">{copy.personAShort}</p>
+              <p className="text-lg" style={{ fontFamily: "var(--font-display)" }}>
+                {result.wetonA.hari} {result.wetonA.pasaran}
+              </p>
+              <p className="text-sm text-[var(--color-muted-fg)]">{copy.neptu}: {result.wetonA.neptu}</p>
+            </Card>
+            <Card variant="default" padding="md">
+              <p className="font-semibold mb-1 text-sm">{copy.personBShort}</p>
+              <p className="text-lg" style={{ fontFamily: "var(--font-display)" }}>
+                {result.wetonB.hari} {result.wetonB.pasaran}
+              </p>
+              <p className="text-sm text-[var(--color-muted-fg)]">{copy.neptu}: {result.wetonB.neptu}</p>
+            </Card>
+          </div>
+
+          <div className="max-w-xl mx-auto text-center mb-6">
+            <p className="text-sm text-[var(--color-muted-fg)] mb-2">
+              {fillTemplate(copy.totalRemainder, { total: result.total, remainder: result.total % 8 })}
+            </p>
+            <div
+              className="text-3xl font-bold text-[var(--champagne-gold)]"
+              style={{ fontFamily: "var(--font-display)" }}
+            >
+              {result.jodoh.label}
+            </div>
+            <p className="text-sm text-[var(--color-fg)] mt-2 leading-relaxed">
+              {localizeJodohDescription(result.jodoh.description, locale)}
+            </p>
+          </div>
+
+          <ShareResult
+            title={copy.shareTitle}
+            text={`${result.jodoh.label} — ${result.wetonA.hari} ${result.wetonA.pasaran} and ${result.wetonB.hari} ${result.wetonB.pasaran}`}
+          />
+        </ResultsSection>
+      )}
+
+      {localized ? (
         <>
-          <ResultsSection title="Weton and jodoh">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto mb-8">
-              <Card variant="default" padding="md">
-                <p className="font-semibold mb-1 text-sm">Person A</p>
-                <p className="text-lg" style={{ fontFamily: "var(--font-display)" }}>
-                  {result.wetonA.hari} {result.wetonA.pasaran}
-                </p>
-                <p className="text-sm text-[var(--color-muted-fg)]">Neptu: {result.wetonA.neptu}</p>
-              </Card>
-              <Card variant="default" padding="md">
-                <p className="font-semibold mb-1 text-sm">Person B</p>
-                <p className="text-lg" style={{ fontFamily: "var(--font-display)" }}>
-                  {result.wetonB.hari} {result.wetonB.pasaran}
-                </p>
-                <p className="text-sm text-[var(--color-muted-fg)]">Neptu: {result.wetonB.neptu}</p>
-              </Card>
-            </div>
-
-            <div className="max-w-xl mx-auto text-center mb-6">
-              <p className="text-sm text-[var(--color-muted-fg)] mb-2">
-                Total neptu: {result.total} · Remainder when divided by 8: {result.total % 8}
-              </p>
-              <div
-                className="text-3xl font-bold text-[var(--champagne-gold)]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                {result.jodoh.label}
-              </div>
-              <p className="text-sm text-[var(--color-fg)] mt-2 leading-relaxed">
-                {result.jodoh.description}
-              </p>
-            </div>
-
-            {/* Neptu reference table */}
-            <div className="max-w-lg mx-auto mt-8 overflow-x-auto">
-              <h4 className="text-sm font-semibold mb-2">Neptu reference</h4>
-              <div className="grid grid-cols-2 gap-4 text-xs text-[var(--color-muted-fg)]">
-                <div>
-                  <p className="font-medium text-[var(--color-fg)] mb-1">Hari (saptawara)</p>
-                  <ul className="space-y-0.5">
-                    <li>Minggu — 5</li>
-                    <li>Senin — 4</li>
-                    <li>Selasa — 3</li>
-                    <li>Rabu — 7</li>
-                    <li>Kamis — 8</li>
-                    <li>Jumat — 6</li>
-                    <li>Sabtu — 9</li>
-                  </ul>
-                </div>
-                <div>
-                  <p className="font-medium text-[var(--color-fg)] mb-1">Pasaran (pancawara)</p>
-                  <ul className="space-y-0.5">
-                    <li>Legi — 5</li>
-                    <li>Pahing — 9</li>
-                    <li>Pon — 7</li>
-                    <li>Wage — 4</li>
-                    <li>Kliwon — 8</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <ShareResult
-              title="Weton Jodoh"
-              text={`${result.jodoh.label} — ${result.wetonA.hari} ${result.wetonA.pasaran} and ${result.wetonB.hari} ${result.wetonB.pasaran}`}
-            />
-          </ResultsSection>
-
-          <FAQSection
-            items={[
-              {
-                question: "What is a weton?",
-                answer:
-                  "A weton is the combination of the seven-day week (saptawara) and the five-day Javanese market cycle (pancawara). Every day has both a weekday name and a pasaran name, each with a neptu value.",
-              },
-              {
-                question: "How is the jodoh label calculated?",
-                answer:
-                  "Each person's neptu (hari value + pasaran value) is added together. The total is divided by 8, and the remainder maps to one of eight traditional labels: Pegat, Ratu, Jodoh, Topo, Tinari, Padu, Sujanan, or Pesthi.",
-              },
-              {
-                question: "Is this a prediction?",
-                answer:
-                  "No. This is a cultural reading from the Javanese primbon tradition. It names a theme for the relationship, not a guarantee or a warning. Communication, respect, and commitment matter more than any calculation.",
-              },
-              {
-                question: "How is this different from zodiac compatibility?",
-                answer:
-                  "Zodiac compatibility uses the Western tropical zodiac (Sun signs, Moon, Venus, Mars). Weton jodoh uses the Javanese calendar. They are independent traditions.",
-              },
-            ]}
-          />
-
-          <RelatedTools
-            tools={[
-              { title: "Love Compatibility", description: "Western zodiac sign match.", href: "/love-compatibility" },
-              { title: "Kundli Matching", description: "Vedic 36-guna match.", href: "/kundli-matching" },
-            ]}
-          />
+          <LocaleFaq title={copy.faqTitle} items={faqs} />
+          <LocaleRelated title={copy.relatedTitle} tools={related} />
+        </>
+      ) : (
+        <>
+          <FAQSection items={faqs} />
+          <RelatedTools tools={related} />
         </>
       )}
-          {educationalContent}
     </CalculatorShell>
+  );
+}
+
+function LocaleFaq({
+  title,
+  items,
+}: {
+  title: string;
+  items: { question: string; answer: string }[];
+}) {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
+  return (
+    <section className="mt-12 pt-10 border-t border-[var(--color-border-subtle)]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <h3 className="text-center mb-8" style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}>
+        {title}
+      </h3>
+      <div className="max-w-2xl mx-auto space-y-6">
+        {items.map((item) => (
+          <div key={item.question}>
+            <h4 className="font-medium mb-2 text-sm">{item.question}</h4>
+            <p className="text-sm text-[var(--color-muted-fg)] leading-relaxed">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function LocaleRelated({
+  title,
+  tools,
+}: {
+  title: string;
+  tools: { title: string; description: string; href: string }[];
+}) {
+  return (
+    <section className="mt-12 pt-10 border-t border-[var(--color-border-subtle)]">
+      <h3 className="text-center mb-6" style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}>
+        {title}
+      </h3>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {tools.map((tool) => (
+          <Link
+            key={tool.href}
+            href={tool.href as "/love-compatibility" | "/kundli-matching"}
+            className="block p-5 rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)] hover:border-[var(--cosmic-rose)]/40 hover:shadow-[var(--shadow-md)] transition-all group"
+          >
+            <h4 className="font-medium mb-1 group-hover:text-[var(--crimson-love)] transition-colors">{tool.title}</h4>
+            <p className="text-sm text-[var(--color-muted-fg)]">{tool.description}</p>
+          </Link>
+        ))}
+      </div>
+    </section>
   );
 }

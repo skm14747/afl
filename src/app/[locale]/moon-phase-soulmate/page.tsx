@@ -1,11 +1,12 @@
 import { MoonPhaseSoulmateCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { moonPhaseSoulmateEducation } from "./education";
 
 export default function MoonPhaseSoulmatePage() {
   return (
-    <MoonPhaseSoulmateCalculator
-      educationalContent={<EducationalSections content={moonPhaseSoulmateEducation} />}
-    />
+    <>
+      <MoonPhaseSoulmateCalculator />
+      <ToolEducationFooter content={moonPhaseSoulmateEducation} />
+    </>
   );
 }

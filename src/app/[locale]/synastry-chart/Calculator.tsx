@@ -70,11 +70,7 @@ function categorizAspect(a: AspectInfo): string {
   return "Other Connections";
 }
 
-export function SynastryChartCalculator({
-  educationalContent,
-}: {
-  educationalContent?: React.ReactNode;
-}) {
+export function SynastryChartCalculator() {
   const t = useTranslations("synastry");
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
@@ -131,6 +127,7 @@ export function SynastryChartCalculator({
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Orbit className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Intro */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -140,6 +137,54 @@ export function SynastryChartCalculator({
           {" "}{t("introForecastPrefix")}{" "}
           <Link href="/relationship-forecast" className="underline">{t("introForecastLink")}</Link>.
         </p>
+      </div>
+
+      <div className="max-w-3xl mx-auto mb-10 space-y-6">
+        <div>
+          <h2
+            className="mb-3"
+            style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}
+          >
+            Major aspect orbs
+          </h2>
+          <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--color-border-subtle)]">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-[var(--color-border-subtle)]">
+                  <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Aspect</th>
+                  <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Angle</th>
+                  <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Orb</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Conjunction", "0°", "8°"],
+                  ["Sextile", "60°", "6°"],
+                  ["Square", "90°", "7°"],
+                  ["Trine", "120°", "8°"],
+                  ["Opposition", "180°", "8°"],
+                ].map((row) => (
+                  <tr key={row[0]} className="border-b border-[var(--color-border-subtle)] last:border-0">
+                    <td className="py-2 px-3">{row[0]}</td>
+                    <td className="py-2 px-3">{row[1]}</td>
+                    <td className="py-2 px-3">{row[2]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h2
+            className="mb-3"
+            style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-h3)", fontWeight: 500 }}
+          >
+            Unknown birth time
+          </h2>
+          <p className="text-sm text-[var(--color-muted-fg)] leading-relaxed">
+            Without a clock time, planets are computed at noon. The Moon may be uncertain if it changed signs that day. Houses, the Ascendant, and house overlays stay off until both time and city are known. This page is the wheel and aspect grid. Birth Chart Compatibility is the scored reading of the same two charts.
+          </p>
+        </div>
       </div>
 
       {/* Form */}
@@ -410,7 +455,6 @@ export function SynastryChartCalculator({
           ]}
         />
       </div>
-      {educationalContent}
     </CalculatorShell>
   );
 }

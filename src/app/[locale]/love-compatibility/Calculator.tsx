@@ -12,11 +12,12 @@ import { getSignCompatibilityScore, type CompatibilityResult } from "@/lib/astro
 import { Heart, MessageCircle, Flame, Shield, Star, AlertTriangle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
-export function LoveCompatibilityCalculator({
-  educationalContent,
-}: {
-  educationalContent?: React.ReactNode;
-}) {
+function canonicalPairPath(sign1: string, sign2: string) {
+  const [a, b] = [sign1.toLowerCase(), sign2.toLowerCase()].sort();
+  return `/compatibility/${a}-and-${b}`;
+}
+
+export function LoveCompatibilityCalculator() {
   const t = useTranslations("loveCompat");
   const [sign1, setSign1] = useState<ZodiacSign | undefined>();
   const [sign2, setSign2] = useState<ZodiacSign | undefined>();
@@ -40,6 +41,7 @@ export function LoveCompatibilityCalculator({
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Heart className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Introduction */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -105,6 +107,25 @@ export function LoveCompatibilityCalculator({
               title={t("shareTitle", { sign1, sign2 })}
               text={t("shareText", { sign1, sign2, score: result.overall })}
             />
+
+            <div className="max-w-2xl mx-auto mt-8 text-center text-sm text-[var(--color-muted-fg)] space-y-2">
+              <p>
+                This score uses Sun signs only. It does not compute planetary degrees.
+              </p>
+              <p>
+                <Link href={canonicalPairPath(sign1, sign2) as never} className="underline text-[var(--color-primary)]">
+                  Read the {sign1} and {sign2} pair page
+                </Link>
+                {" · "}
+                <Link href="/synastry-chart" className="underline text-[var(--color-primary)]">
+                  Open the synastry chart
+                </Link>
+                {" · "}
+                <Link href="/compatibility" className="underline text-[var(--color-primary)]">
+                  Browse compatibility tools
+                </Link>
+              </p>
+            </div>
           </ResultsSection>
 
           {/* Detailed Scores */}
@@ -243,7 +264,6 @@ export function LoveCompatibilityCalculator({
           },
         ]}
       />
-      {educationalContent}
     </CalculatorShell>
   );
 }

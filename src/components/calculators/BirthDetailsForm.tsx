@@ -16,6 +16,17 @@ interface BirthDetailsFormProps {
   requireLocation?: boolean;
   errors?: Record<string, string>;
   className?: string;
+  /** Optional labels so a locale page can translate the form without changing other tools. */
+  dateLabel?: string;
+  timeLabel?: string;
+  timeHintOptional?: string;
+  timeHintRequired?: string;
+  missingTimeNoteLabel?: string;
+  missingTimeNote?: string;
+  placeLabel?: string;
+  placePlaceholder?: string;
+  placeEmptyLabel?: string;
+  placeInputId?: string;
 }
 
 export function BirthDetailsForm({
@@ -28,6 +39,16 @@ export function BirthDetailsForm({
   requireLocation = false,
   errors = {},
   className,
+  dateLabel = "Date of Birth",
+  timeLabel = "Time of Birth",
+  timeHintOptional = "Optional — improves accuracy",
+  timeHintRequired = "Required for accurate results",
+  missingTimeNoteLabel = "Note:",
+  missingTimeNote = "Without a birth time, Moon sign accuracy may be reduced and Ascendant cannot be calculated.",
+  placeLabel,
+  placePlaceholder,
+  placeEmptyLabel,
+  placeInputId,
 }: BirthDetailsFormProps) {
   return (
     <fieldset className={cn("flex flex-col gap-4", className)}>
@@ -41,7 +62,7 @@ export function BirthDetailsForm({
       )}
 
       <DateInput
-        label="Date of Birth"
+        label={dateLabel}
         value={value.date || ""}
         onChange={(e) => onChange({ ...value, date: e.target.value })}
         error={errors.date}
@@ -50,12 +71,12 @@ export function BirthDetailsForm({
 
       {showTime && (
         <TextInput
-          label="Time of Birth"
+          label={timeLabel}
           type="time"
           value={value.time || ""}
           onChange={(e) => onChange({ ...value, time: e.target.value })}
           error={errors.time}
-          hint={requireTime ? "Required for accurate results" : "Optional — improves accuracy"}
+          hint={requireTime ? timeHintRequired : timeHintOptional}
           required={requireTime}
         />
       )}
@@ -66,13 +87,16 @@ export function BirthDetailsForm({
           onChange={onChange}
           error={errors.place}
           required={requireLocation}
+          label={placeLabel}
+          placeholder={placePlaceholder}
+          emptyLabel={placeEmptyLabel}
+          inputId={placeInputId}
         />
       )}
 
       {showTime && !requireTime && !value.time && (
         <div className="text-xs text-[var(--color-muted-fg)] bg-[var(--color-muted)] px-3 py-2 rounded-[var(--radius-md)]">
-          <strong>Note:</strong> Without a birth time, Moon sign accuracy may be reduced and
-          Ascendant cannot be calculated.
+          <strong>{missingTimeNoteLabel}</strong> {missingTimeNote}
         </div>
       )}
     </fieldset>

@@ -7,13 +7,41 @@
  * locale configuration, and routing consistency.
  */
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+
+vi.mock("@/i18n/navigation", async () => {
+  const { routing } = await import("@/i18n/routing");
+  const { defaultLocale } = await import("@/i18n/locales");
+  return {
+    getPathname: ({ locale, href }: { locale: string; href: string }) => {
+      const pathnames = routing.pathnames as Record<
+        string,
+        string | Record<string, string>
+      >;
+      const mapping = pathnames[href];
+      const localized =
+        typeof mapping === "string"
+          ? mapping
+          : mapping?.[locale] ?? href;
+      if (locale === defaultLocale) return localized;
+      return localized === "/" ? `/${locale}` : `/${locale}${localized}`;
+    },
+  };
+});
+
 import { locales, defaultLocale, localePublicationStatus, type Locale } from "@/i18n/locales";
-import { translatedRoutes, isTranslatedRoute } from "@/i18n/translated-routes";
+import { translatedRoutes, isTranslatedRoute, isIndexableLocaleRoute } from "@/i18n/translated-routes";
 import { routing } from "@/i18n/routing";
-import { getAllPosts, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { BLOG_TO_GUIDE, getAllPosts, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
 import { allPairSlugs, parsePairSlug, SIGNS } from "@/lib/sign-pairs";
-import { getSitemapTools, type ToolDefinition } from "@/lib/tool-registry";
+import { getAllGuideSlugs, getGuideBySlug } from "@/lib/editorial-content";
+import { getLiveTools, getSitemapTools, type ToolDefinition } from "@/lib/tool-registry";
+import sitemap from "@/app/sitemap";
+import {
+  buildHreflangLanguages,
+  canonicalForLocaleRoute,
+  toolMetadata,
+} from "@/lib/seo";
 
 const SITE = "https://www.astrologyforlove.com";
 
@@ -40,6 +68,16 @@ describe("locale configuration", () => {
   it("en is always published", () => {
     expect(localePublicationStatus.en).toBe("published");
   });
+
+  it("English is the only published locale; others stay draft", () => {
+    for (const loc of locales) {
+      if (loc === "en") {
+        expect(localePublicationStatus[loc]).toBe("published");
+      } else {
+        expect(localePublicationStatus[loc]).toBe("draft");
+      }
+    }
+  });
 });
 
 // ─── Translated Routes ───────────────────────────────────────────
@@ -56,15 +94,35 @@ describe("translated routes allowlist", () => {
     }
   });
 
-  it("every allowlisted href exists in routing.pathnames", () => {
+  it("every allowlisted href exists in routing.pathnames or is a nested path", () => {
     const pathnames = Object.keys(
       routing.pathnames as Record<string, unknown>,
     );
     for (const [, routes] of Object.entries(translatedRoutes)) {
       for (const href of routes!) {
-        expect(pathnames).toContain(href);
+        const nested =
+          href.startsWith("/blog/") ||
+          href.startsWith("/guides/") ||
+          href.startsWith("/compatibility/");
+        expect(pathnames.includes(href) || nested).toBe(true);
       }
     }
+  });
+
+  it("allowlists Hindi kundli and Indonesian weton after full translation", () => {
+    expect(isTranslatedRoute("hi", "/kundli-matching")).toBe(true);
+    expect(isTranslatedRoute("id", "/weton-jodoh")).toBe(true);
+    expect(isTranslatedRoute("hi", "/love-compatibility")).toBe(false);
+    expect(isTranslatedRoute("id", "/kundli-matching")).toBe(false);
+    expect(Object.keys(translatedRoutes).sort()).toEqual(["hi", "id"]);
+  });
+
+  it("indexes a locale URL only when published or allowlisted", () => {
+    expect(isIndexableLocaleRoute("en", "/love-compatibility")).toBe(true);
+    expect(isIndexableLocaleRoute("hi", "/kundli-matching")).toBe(true);
+    expect(isIndexableLocaleRoute("id", "/weton-jodoh")).toBe(true);
+    expect(isIndexableLocaleRoute("hi", "/love-compatibility")).toBe(false);
+    expect(isIndexableLocaleRoute("es", "/blog/any-post")).toBe(false);
   });
 });
 
@@ -142,6 +200,45 @@ describe("sitemap generation", () => {
       expect(s1 <= s2).toBe(true);
     }
   });
+
+  it("emits only indexable locs and keeps homepage lastModified plus OG images", () => {
+    const entries = sitemap();
+    const urls = entries.map((entry) => entry.url);
+    const englishCount =
+      1 + // home
+      4 + // about, privacy, terms, contact
+      getSitemapTools().length +
+      1 + // blog index
+      getAllPostSlugs().length +
+      1 + // compatibility hub
+      allPairSlugs().length +
+      1 + // guides hub
+      getAllGuideSlugs().length;
+    const allowlistedLocaleCount = 2; // /hi/kundli-milan and /id/weton-jodoh
+
+    expect(entries).toHaveLength(englishCount + allowlistedLocaleCount);
+    expect(urls).toContain(`${SITE}/hi/kundli-milan`);
+    expect(urls).toContain(`${SITE}/id/weton-jodoh`);
+    expect(
+      urls.some((url) => /\/(es|fr|de|pt|it|ja|ar)(\/|$)/.test(url)),
+    ).toBe(false);
+    expect(
+      urls.filter((url) => url.includes("/hi/") && !url.endsWith("/hi/kundli-milan")),
+    ).toEqual([]);
+    expect(
+      urls.filter((url) => url.includes("/id/") && !url.endsWith("/id/weton-jodoh")),
+    ).toEqual([]);
+    expect(urls.some((url) => url.includes("/en/") || url.endsWith("/en"))).toBe(false);
+
+    const home = entries.find((entry) => entry.url === SITE);
+    expect(home).toBeDefined();
+    expect(home!.lastModified).toBeDefined();
+    expect(home!.images).toEqual([`${SITE}/opengraph-image`]);
+
+    for (const entry of entries) {
+      expect(entry.lastModified).toBeDefined();
+    }
+  });
 });
 
 // ─── Blog ────────────────────────────────────────────────────────
@@ -209,6 +306,61 @@ describe("canonical URL consistency", () => {
   it("SITE has no trailing slash", () => {
     expect(SITE.endsWith("/")).toBe(false);
   });
+
+  it("English canonicals never include /en/", () => {
+    const home = canonicalForLocaleRoute("en", "/");
+    const tool = toolMetadata({
+      title: "Love Compatibility",
+      description: "Compare signs.",
+      ogTitle: "Love Compatibility",
+      ogDescription: "Compare signs.",
+      href: "/love-compatibility",
+      locale: "en",
+    });
+
+    expect(home).toBe(SITE);
+    expect(home.includes("/en")).toBe(false);
+    expect(tool.alternates?.canonical).toBe(`${SITE}/love-compatibility`);
+    expect(String(tool.alternates?.canonical).includes("/en/")).toBe(false);
+  });
+
+  it("untranslated locale pages canonicalise to English x-default", () => {
+    expect(canonicalForLocaleRoute("es", "/love-compatibility")).toBe(
+      `${SITE}/love-compatibility`,
+    );
+    expect(canonicalForLocaleRoute("hi", "/love-compatibility")).toBe(
+      `${SITE}/love-compatibility`,
+    );
+  });
+
+  it("allowlisted translated pages self-canonicalise", () => {
+    expect(canonicalForLocaleRoute("hi", "/kundli-matching")).toBe(
+      `${SITE}/hi/kundli-milan`,
+    );
+    expect(canonicalForLocaleRoute("id", "/weton-jodoh")).toBe(
+      `${SITE}/id/weton-jodoh`,
+    );
+  });
+
+  it("hreflang lists only indexable locales plus x-default", () => {
+    const kundli = buildHreflangLanguages("/kundli-matching");
+    expect(Object.keys(kundli).sort()).toEqual(["en", "hi", "x-default"]);
+    expect(kundli.en).toBe(`${SITE}/kundli-matching`);
+    expect(kundli.hi).toBe(`${SITE}/hi/kundli-milan`);
+    expect(kundli["x-default"]).toBe(`${SITE}/kundli-matching`);
+
+    const love = buildHreflangLanguages("/love-compatibility");
+    expect(Object.keys(love).sort()).toEqual(["en", "x-default"]);
+    expect(love.hi).toBeUndefined();
+  });
+
+  it("Hindi kundli hreflang URL uses kundli-milan", () => {
+    const mapping = (
+      routing.pathnames as unknown as Record<string, Record<string, string>>
+    )["/kundli-matching"];
+    expect(mapping.hi).toBe("/kundli-milan");
+    expect(`${SITE}/hi${mapping.hi}`).toBe(`${SITE}/hi/kundli-milan`);
+  });
 });
 
 // ─── Translation Completeness ────────────────────────────────────
@@ -244,7 +396,7 @@ describe("translation file completeness", () => {
     }
   });
 
-  it("tools.json for published locales has the same top-level keys as en", () => {
+  it("tools.json for published locales has the same top-level keys as en; draft locales are allowed", () => {
     const fs = require("fs");
     const path = require("path");
     const enTools = JSON.parse(
@@ -288,5 +440,29 @@ describe("tool registry", () => {
     for (const tool of getSitemapTools()) {
       expect((tool as ToolDefinition & { relatedEditorial: string[] }).relatedEditorial).toBeInstanceOf(Array);
     }
+  });
+
+  it("every live tool relatedEditorial slug resolves to a published guide or remaining unique blog", () => {
+    const remainingBlogSlugs = new Set(getAllPostSlugs());
+    const unresolved: string[] = [];
+
+    for (const tool of getLiveTools()) {
+      expect(tool.relatedEditorial.length).toBeGreaterThanOrEqual(1);
+      expect(tool.relatedEditorial.length).toBeLessThanOrEqual(3);
+
+      for (const slug of tool.relatedEditorial) {
+        const mappedGuideSlug = BLOG_TO_GUIDE[slug];
+        const resolves =
+          Boolean(getGuideBySlug(slug)) ||
+          remainingBlogSlugs.has(slug) ||
+          Boolean(mappedGuideSlug && getGuideBySlug(mappedGuideSlug));
+
+        if (!resolves) {
+          unresolved.push(`${tool.id}: ${slug}`);
+        }
+      }
+    }
+
+    expect(unresolved).toEqual([]);
   });
 });

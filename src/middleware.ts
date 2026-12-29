@@ -1,26 +1,38 @@
 import createMiddleware from "next-intl/middleware";
 import { NextRequest, NextResponse } from "next/server";
 import { routing } from "./i18n/routing";
-import { isPublishedLocale, defaultLocale, type Locale } from "./i18n/locales";
-import { isTranslatedRoute } from "./i18n/translated-routes";
+import { defaultLocale, type Locale } from "./i18n/locales";
+import { isIndexableLocaleRoute } from "./i18n/translated-routes";
 
 const intlMiddleware = createMiddleware(routing);
 
+function restPathForLocale(pathname: string, locale: string): string {
+  if (locale !== defaultLocale) {
+    const prefix = `/${locale}`;
+    if (pathname === prefix) return "/";
+    if (pathname.startsWith(`${prefix}/`)) {
+      return pathname.slice(prefix.length) || "/";
+    }
+  }
+  return pathname || "/";
+}
+
 /**
- * Reverse-resolve the internal href from a localized pathname.
- * e.g. "/de/partnerhoroskop" → locale "de", href "/synastry-chart"
+ * Reverse-resolve the internal href from a request pathname.
+ * e.g. "/de/partnerhoroskop" → "/synastry-chart"
+ * Nested /blog/*, /guides/*, /compatibility/* keep the unprefixed path.
  */
-function resolveHref(locale: string, segments: string[]): string | null {
-  const restPath = "/" + segments.slice(1).join("/");
+function resolveHref(locale: string, pathname: string): string {
+  const restPath = restPathForLocale(pathname, locale);
   const pathnames = routing.pathnames as Record<string, string | Record<string, string>>;
   for (const [href, mapping] of Object.entries(pathnames)) {
     if (typeof mapping === "string") {
       if (mapping === restPath) return href;
-    } else {
-      if (mapping[locale as Locale] === restPath) return href;
+    } else if (mapping[locale as Locale] === restPath) {
+      return href;
     }
   }
-  return null;
+  return restPath;
 }
 
 const WWW_HOST = "www.astrologyforlove.com";
@@ -52,20 +64,15 @@ export default function middleware(request: NextRequest) {
     ? segments[0]
     : defaultLocale;
 
-  if (!isPublishedLocale(locale)) {
-    const href = resolveHref(locale, segments);
-    const translated = href !== null && isTranslatedRoute(locale as Locale, href);
-    if (!translated) {
-      response.headers.set("X-Robots-Tag", "noindex, follow");
-    }
+  const href = resolveHref(locale, pathname);
+  if (!isIndexableLocaleRoute(locale, href)) {
+    response.headers.set("X-Robots-Tag", "noindex, follow");
   }
 
   // next-intl adds a Link header with hreflang for ALL configured locales.
-  // Strip entries for draft locales that don't have this route translated,
-  // so Google only sees hreflang for locales that actually serve content.
+  // Keep only indexable language versions plus x-default.
   const linkHeader = response.headers.get("link");
   if (linkHeader) {
-    const href = resolveHref(locale, segments) ?? resolveHref(defaultLocale, ["", ...segments]);
     const filtered = linkHeader
       .split(",")
       .map((part) => part.trim())
@@ -74,9 +81,7 @@ export default function middleware(request: NextRequest) {
         if (!langMatch) return true;
         const lang = langMatch[1];
         if (lang === "x-default") return true;
-        if (isPublishedLocale(lang)) return true;
-        if (href && isTranslatedRoute(lang as Locale, href)) return true;
-        return false;
+        return isIndexableLocaleRoute(lang, href);
       })
       .join(", ");
 

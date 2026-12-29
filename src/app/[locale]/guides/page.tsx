@@ -1,6 +1,4 @@
-"use client";
-
-import React from "react";
+import { setRequestLocale } from "next-intl/server";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
@@ -15,7 +13,13 @@ import {
   Heart,
 } from "lucide-react";
 
-export default function GuidesHubPage() {
+export default async function GuidesHubPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
   const guides = getAllGuides();
 
   const jsonLd = {
@@ -69,7 +73,6 @@ export default function GuidesHubPage() {
       />
       <MainHeader theme="dark" />
       <main id="main-content" className="flex-1">
-        {/* Hero */}
         <section className="bg-immersive text-[var(--moonlight-cream)] relative overflow-hidden bg-stars">
           <Container size="standard" className="py-20 md:py-28 relative text-center">
             <nav
@@ -109,7 +112,6 @@ export default function GuidesHubPage() {
           </Container>
         </section>
 
-        {/* Guide Grid */}
         <section className="py-16 md:py-24">
           <Container size="wide">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -180,7 +182,6 @@ export default function GuidesHubPage() {
           </Container>
         </section>
 
-        {/* CTA */}
         <section className="py-16 bg-[var(--color-bg-alt)]">
           <Container size="standard" className="text-center">
             <h2

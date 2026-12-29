@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, usePathname } from "@/i18n/navigation";
 import { isPublishedLocale, locales, localeNames, type Locale } from "@/i18n/locales";
 import { cn } from "@/lib/utils";
@@ -9,6 +9,8 @@ import { Globe } from "lucide-react";
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale() as Locale;
+  const t = useTranslations("language");
+  const tChrome = useTranslations("chrome");
   const router = useRouter();
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -37,7 +39,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[var(--color-border-subtle)] rounded-[var(--radius-full)] hover:bg-[var(--color-muted)] hover:border-[var(--champagne-gold)]/40 transition-all duration-200 cursor-pointer"
         aria-expanded={open}
         aria-haspopup="listbox"
-        aria-label="Switch language"
+        aria-label={t("switchLanguage")}
       >
         <Globe className="w-3.5 h-3.5" />
         <span>{localeNames[locale]}</span>
@@ -47,7 +49,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         <div
           className="absolute end-0 top-full mt-2 z-50 w-52 bg-[var(--color-surface)] border border-[var(--color-border-subtle)] rounded-[var(--radius-xl)] shadow-[var(--shadow-xl)] py-2 overflow-hidden"
           role="listbox"
-          aria-label="Available languages"
+          aria-label={tChrome("availableLanguages")}
         >
           {publishedLocales.map((loc) => (
             <button

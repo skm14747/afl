@@ -1,28 +1,28 @@
-"use client";
-
-import React from "react";
-import { useParams } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { MDXRemote } from "next-mdx-remote/rsc";
+import { setRequestLocale } from "next-intl/server";
 import { MainHeader } from "@/components/layout/MainHeader";
 import { Footer } from "@/components/layout/Footer";
 import { Container } from "@/components/layout/Container";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Link } from "@/i18n/navigation";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { PairScorePanel } from "@/components/compatibility/PairScorePanel";
+import { pairMdxComponents } from "@/components/compatibility/pair-mdx";
+import { getPairBySlug } from "@/lib/pair-content";
+import { pairPagePath, resolvePairParam } from "@/lib/pair-routing";
 import {
   parsePairSlug,
   SIGN_DISPLAY,
   ELEMENT_EMOJI,
-  getPairInsight,
   calculatePairScore,
   SIGNS,
   pairSlug,
-  type ZodiacSign,
 } from "@/lib/sign-pairs";
 import {
   Heart,
   Flame,
-  MessageSquare,
-  Clock,
   ArrowRight,
   Star,
   Sparkles,
@@ -30,196 +30,81 @@ import {
   ChevronRight,
 } from "lucide-react";
 
-function ScoreRing({
-  score,
-  size = 120,
-  label,
-}: {
-  score: number;
-  size?: number;
-  label: string;
-}) {
-  const radius = (size - 12) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (score / 100) * circumference;
-  const color =
-    score >= 80
-      ? "var(--cosmic-rose)"
-      : score >= 60
-        ? "var(--rose-gold)"
-        : "var(--crimson-love)";
+const SITE = "https://www.astrologyforlove.com";
 
-  return (
-    <div className="flex flex-col items-center gap-2">
-      <div className="relative" style={{ width: size, height: size }}>
-        <svg width={size} height={size} className="-rotate-90">
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke="var(--color-border)"
-            strokeWidth="8"
-          />
-          <circle
-            cx={size / 2}
-            cy={size / 2}
-            r={radius}
-            fill="none"
-            stroke={color}
-            strokeWidth="8"
-            strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={offset}
-            style={{ transition: "stroke-dashoffset 0.8s ease" }}
-          />
-        </svg>
-        <div className="absolute inset-0 flex items-center justify-center">
-          <span
-            className="font-semibold"
-            style={{
-              fontFamily: "var(--font-display)",
-              fontSize: size > 100 ? "1.75rem" : "1.25rem",
-              color: "var(--color-fg)",
-            }}
-          >
-            {score}%
-          </span>
-        </div>
-      </div>
-      <span className="text-xs text-[var(--color-muted-fg)] font-medium uppercase tracking-wider">
-        {label}
-      </span>
-    </div>
-  );
+function relatedForSign(
+  sign: (typeof SIGNS)[number],
+  exclude: string,
+): { slug: string; label: string }[] {
+  return SIGNS.filter((s) => pairSlug(sign, s) !== exclude).map((s) => ({
+    slug: pairSlug(sign, s),
+    label:
+      s === sign
+        ? `${SIGN_DISPLAY[sign].name} & ${SIGN_DISPLAY[sign].name}`
+        : `${SIGN_DISPLAY[sign].name} & ${SIGN_DISPLAY[s].name}`,
+  }));
 }
 
-function DimensionBar({
-  label,
-  score,
-  icon,
+export default async function SignPairPage({
+  params,
 }: {
-  label: string;
-  score: number;
-  icon: React.ReactNode;
+  params: Promise<{ pair: string; locale: string }>;
 }) {
-  const color =
-    score >= 80
-      ? "var(--cosmic-rose)"
-      : score >= 60
-        ? "var(--rose-gold)"
-        : "var(--crimson-love)";
+  const { pair, locale } = await params;
+  setRequestLocale(locale);
 
-  return (
-    <div className="flex items-center gap-3">
-      <div className="text-[var(--color-muted-fg)] w-5">{icon}</div>
-      <div className="flex-1">
-        <div className="flex justify-between mb-1">
-          <span className="text-sm font-medium">{label}</span>
-          <span className="text-sm font-semibold" style={{ color }}>
-            {score}%
-          </span>
-        </div>
-        <div className="h-2 bg-[var(--color-muted)] rounded-full overflow-hidden">
-          <div
-            className="h-full rounded-full transition-all duration-700"
-            style={{ width: `${score}%`, backgroundColor: color }}
-          />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export default function SignPairPage() {
-  const params = useParams<{ pair: string }>();
-  const parsed = parsePairSlug(params.pair);
-
-  if (!parsed) {
-    return (
-      <>
-        <MainHeader />
-        <main id="main-content" className="flex-1 pt-[60px]">
-          <Container size="standard" className="py-24 text-center">
-            <h1
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "var(--text-h1)",
-                fontWeight: 500,
-              }}
-            >
-              Sign pair not found
-            </h1>
-            <p className="mt-4 text-[var(--color-muted-fg)]">
-              Try a pair like{" "}
-              <Link
-                href={"/compatibility/aries-and-taurus" as never}
-                className="underline"
-              >
-                Aries and Taurus
-              </Link>
-              .
-            </p>
-          </Container>
-        </main>
-        <Footer />
-      </>
-    );
+  const resolved = resolvePairParam(pair);
+  if (!resolved) notFound();
+  if (resolved.needsRedirect) {
+    permanentRedirect(pairPagePath(locale, resolved.canonical));
   }
 
-  const [sign1, sign2] = parsed;
+  const parsed = parsePairSlug(resolved.canonical);
+  if (!parsed) notFound();
+
+  const content = getPairBySlug(resolved.canonical);
+  if (!content) notFound();
+
+  const [sign1, sign2] = parsed[0] <= parsed[1] ? parsed : [parsed[1], parsed[0]];
   const d1 = SIGN_DISPLAY[sign1];
   const d2 = SIGN_DISPLAY[sign2];
-  const insight = getPairInsight(sign1, sign2);
   const scores = calculatePairScore(sign1, sign2);
   const isSameSign = sign1 === sign2;
+  const insight = content.frontmatter;
 
   const romance = Math.min(
     100,
-    Math.max(30, scores.overall + (scores.aspectNature === "harmonious" ? 8 : -5))
+    Math.max(30, scores.overall + (scores.aspectNature === "harmonious" ? 8 : -5)),
   );
   const emotion = Math.min(
     100,
-    Math.max(30, scores.elementScore + (d1.element === "water" || d2.element === "water" ? 10 : 0))
+    Math.max(
+      30,
+      scores.elementScore +
+        (d1.element === "water" || d2.element === "water" ? 10 : 0),
+    ),
   );
   const communication = Math.min(
     100,
-    Math.max(30, scores.overall + (d1.element === "air" || d2.element === "air" ? 10 : -3))
+    Math.max(
+      30,
+      scores.overall + (d1.element === "air" || d2.element === "air" ? 10 : -3),
+    ),
   );
   const longTerm = Math.min(
     100,
-    Math.max(30, scores.overall + (d1.modality === "fixed" || d2.modality === "fixed" ? 8 : -3))
+    Math.max(
+      30,
+      scores.overall +
+        (d1.modality === "fixed" || d2.modality === "fixed" ? 8 : -3),
+    ),
   );
 
-  const otherPairs = SIGNS.filter((s) => s !== sign1 && s !== sign2)
-    .slice(0, 4)
-    .map((s) => ({
-      slug: pairSlug(sign1, s),
-      label: `${d1.name} & ${SIGN_DISPLAY[s].name}`,
-    }));
-
-  const faqItems = [
-    {
-      q: `Are ${d1.name} and ${d2.name} compatible?`,
-      a: insight?.description || `${d1.name} and ${d2.name} form a ${scores.aspectName.toLowerCase()} aspect (${scores.aspectNature}). Their overall compatibility score is ${scores.overall}%. ${scores.elementLabel}.`,
-    },
-    {
-      q: `What is the ${d1.name}–${d2.name} element compatibility?`,
-      a: `${d1.name} is ${d1.element} and ${d2.name} is ${d2.element}. ${scores.elementLabel}. Element compatibility scores ${scores.elementScore}%.`,
-    },
-    {
-      q: `What aspect do ${d1.name} and ${d2.name} form?`,
-      a: `They form a ${scores.aspectName} aspect, which is traditionally considered ${scores.aspectNature}. This means their Sun signs are ${
-        isSameSign
-          ? "in the same position"
-          : `${Math.abs(SIGNS.indexOf(sign1) - SIGNS.indexOf(sign2))} signs apart`
-      } on the zodiac wheel.`,
-    },
-    {
-      q: "Is Sun sign compatibility enough?",
-      a: "Sun signs show core identity compatibility but represent only one layer. For a complete picture, compare Moon signs (emotional compatibility), Venus signs (love style), and the full birth chart through our synastry chart calculator.",
-    },
-  ];
+  const faqs = insight.faqs;
+  const relatedSign1 = relatedForSign(sign1, resolved.canonical);
+  const relatedSign2 = isSameSign
+    ? []
+    : relatedForSign(sign2, resolved.canonical);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -231,24 +116,25 @@ export default function SignPairPage() {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://www.astrologyforlove.com/",
+            item: `${SITE}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Compatibility",
-            item: "https://www.astrologyforlove.com/love-compatibility",
+            item: `${SITE}/compatibility`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: `${d1.name} and ${d2.name}`,
+            item: `${SITE}/compatibility/${resolved.canonical}`,
           },
         ],
       },
       {
         "@type": "FAQPage",
-        mainEntity: faqItems.map((f) => ({
+        mainEntity: faqs.map((f) => ({
           "@type": "Question",
           name: f.q,
           acceptedAnswer: { "@type": "Answer", text: f.a },
@@ -259,16 +145,11 @@ export default function SignPairPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       <MainHeader theme="dark" />
       <main id="main-content" className="flex-1">
-        {/* Hero */}
         <section className="bg-immersive text-[var(--moonlight-cream)] relative overflow-hidden bg-stars">
           <Container size="standard" className="py-20 md:py-28 relative text-center">
-            {/* Breadcrumb */}
             <nav
               aria-label="Breadcrumb"
               className="flex items-center justify-center gap-1.5 text-xs text-[var(--neutral-400)] mb-8"
@@ -278,7 +159,7 @@ export default function SignPairPage() {
               </Link>
               <ChevronRight className="w-3 h-3" />
               <Link
-                href="/love-compatibility"
+                href="/compatibility"
                 className="hover:text-[var(--cosmic-rose)] transition-colors"
               >
                 Compatibility
@@ -289,7 +170,6 @@ export default function SignPairPage() {
               </span>
             </nav>
 
-            {/* Sign symbols */}
             <div className="flex items-center justify-center gap-6 mb-6">
               <div className="flex flex-col items-center gap-1">
                 <span className="text-5xl md:text-6xl">{d1.symbol}</span>
@@ -324,20 +204,22 @@ export default function SignPairPage() {
               {d1.name} and {d2.name} Compatibility
             </h1>
 
-            {insight && (
-              <p className="text-lg text-[var(--cosmic-rose)] italic mb-4" style={{ fontFamily: "var(--font-display)" }}>
+            {insight.tagline && (
+              <p
+                className="text-lg text-[var(--cosmic-rose)] italic mb-4"
+                style={{ fontFamily: "var(--font-display)" }}
+              >
                 {insight.tagline}
               </p>
             )}
 
             <p className="text-[var(--neutral-300)] max-w-xl mx-auto leading-relaxed">
-              {insight?.description ||
+              {insight.description ||
                 `${d1.name} (${d1.element}) and ${d2.name} (${d2.element}) form a ${scores.aspectName.toLowerCase()} aspect. ${scores.elementLabel}.`}
             </p>
           </Container>
         </section>
 
-        {/* Scores */}
         <section className="py-16 md:py-24">
           <Container size="standard">
             <div className="text-center mb-12">
@@ -351,46 +233,21 @@ export default function SignPairPage() {
                 Compatibility Score
               </h2>
               <p className="mt-2 text-[var(--color-muted-fg)]">
-                Based on Sun sign aspect, element pairing, and modality
+                Based on Sun sign aspect, element pairing, and modality. Sun
+                signs describe core identity, not the full birth chart.
               </p>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-8 mb-12">
-              <ScoreRing score={scores.overall} size={140} label="Overall" />
-              <ScoreRing score={romance} label="Romance" />
-              <ScoreRing score={emotion} label="Emotion" />
-              <ScoreRing score={communication} label="Communication" />
-              <ScoreRing score={longTerm} label="Long-term" />
-            </div>
-
-            <Card variant="default" padding="lg" className="max-w-2xl mx-auto">
-              <div className="space-y-5">
-                <DimensionBar
-                  label="Romantic Chemistry"
-                  score={romance}
-                  icon={<Flame className="w-4 h-4" />}
-                />
-                <DimensionBar
-                  label="Emotional Bond"
-                  score={emotion}
-                  icon={<Heart className="w-4 h-4" />}
-                />
-                <DimensionBar
-                  label="Communication"
-                  score={communication}
-                  icon={<MessageSquare className="w-4 h-4" />}
-                />
-                <DimensionBar
-                  label="Long-term Potential"
-                  score={longTerm}
-                  icon={<Clock className="w-4 h-4" />}
-                />
-              </div>
-            </Card>
+            <PairScorePanel
+              overall={scores.overall}
+              romance={romance}
+              emotion={emotion}
+              communication={communication}
+              longTerm={longTerm}
+            />
           </Container>
         </section>
 
-        {/* Element & Modality Analysis */}
         <section className="py-16 bg-[var(--color-bg-alt)]">
           <Container size="standard">
             <h2
@@ -401,11 +258,10 @@ export default function SignPairPage() {
                 fontWeight: 500,
               }}
             >
-              Why This Pairing Works (or Doesn&apos;t)
+              Element, aspect, and modality
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              {/* Element */}
               <Card variant="default" padding="lg">
                 <div className="text-center">
                   <div className="text-3xl mb-3">
@@ -432,7 +288,6 @@ export default function SignPairPage() {
                 </div>
               </Card>
 
-              {/* Aspect */}
               <Card variant="default" padding="lg">
                 <div className="text-center">
                   <div className="text-3xl mb-3">
@@ -465,7 +320,6 @@ export default function SignPairPage() {
                 </div>
               </Card>
 
-              {/* Modality */}
               <Card variant="default" padding="lg">
                 <div className="text-center">
                   <div className="text-3xl mb-3">
@@ -487,67 +341,84 @@ export default function SignPairPage() {
           </Container>
         </section>
 
-        {/* Strengths & Challenges */}
-        {insight && (
+        {(insight.strengths.length > 0 || insight.challenges.length > 0) && (
           <section className="py-16">
             <Container size="standard">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-                <Card variant="default" padding="lg">
-                  <h3
-                    className="flex items-center gap-2 mb-5"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "var(--text-h3)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    <Star className="w-5 h-5 text-[var(--rose-gold)]" />
-                    Strengths
-                  </h3>
-                  <ul className="space-y-3">
-                    {insight.strengths.map((s, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-3 text-[var(--color-fg)]"
-                      >
-                        <span className="text-[var(--cosmic-rose)] mt-0.5">✦</span>
-                        <span>{s}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
+                {insight.strengths.length > 0 && (
+                  <Card variant="default" padding="lg">
+                    <h3
+                      className="flex items-center gap-2 mb-5"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "var(--text-h3)",
+                        fontWeight: 500,
+                      }}
+                    >
+                      <Star className="w-5 h-5 text-[var(--rose-gold)]" />
+                      Strengths
+                    </h3>
+                    <ul className="space-y-3">
+                      {insight.strengths.map((s) => (
+                        <li
+                          key={s}
+                          className="flex items-start gap-3 text-[var(--color-fg)]"
+                        >
+                          <span className="text-[var(--cosmic-rose)] mt-0.5">✦</span>
+                          <span>{s}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                )}
 
-                <Card variant="default" padding="lg">
-                  <h3
-                    className="flex items-center gap-2 mb-5"
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontSize: "var(--text-h3)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    <Flame className="w-5 h-5 text-[var(--crimson-love)]" />
-                    Growth Areas
-                  </h3>
-                  <ul className="space-y-3">
-                    {insight.challenges.map((c, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-3 text-[var(--color-fg)]"
-                      >
-                        <span className="text-[var(--rose-gold)] mt-0.5">◇</span>
-                        <span>{c}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </Card>
+                {insight.challenges.length > 0 && (
+                  <Card variant="default" padding="lg">
+                    <h3
+                      className="flex items-center gap-2 mb-5"
+                      style={{
+                        fontFamily: "var(--font-display)",
+                        fontSize: "var(--text-h3)",
+                        fontWeight: 500,
+                      }}
+                    >
+                      <Flame className="w-5 h-5 text-[var(--crimson-love)]" />
+                      Growth Areas
+                    </h3>
+                    <ul className="space-y-3">
+                      {insight.challenges.map((c) => (
+                        <li
+                          key={c}
+                          className="flex items-start gap-3 text-[var(--color-fg)]"
+                        >
+                          <span className="text-[var(--rose-gold)] mt-0.5">◇</span>
+                          <span>{c}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </Card>
+                )}
               </div>
             </Container>
           </section>
         )}
 
-        {/* Ruler info */}
         <section className="py-16 bg-[var(--color-bg-alt)]">
+          <Container size="reading">
+            <p className="text-sm text-[var(--color-muted-fg)] leading-relaxed mb-8">
+              The essay below is a Sun-sign reading. It describes typical
+              patterns for {`${d1.name} and ${d2.name}`}, not a guarantee about
+              any two people. Moon, Venus, Mars, rising signs, and house overlays
+              change the lived relationship. Use this page as education, then
+              compare full charts if you want a personal reading.
+            </p>
+            <article className="prose-afl">
+              <MDXRemote source={content.content} components={pairMdxComponents} />
+            </article>
+          </Container>
+        </section>
+
+        <section className="py-16">
           <Container size="standard">
             <h2
               className="text-center mb-10"
@@ -582,8 +453,7 @@ export default function SignPairPage() {
           </Container>
         </section>
 
-        {/* CTA to deeper tools */}
-        <section className="py-16">
+        <section className="py-16 bg-[var(--color-bg-alt)]">
           <Container size="standard">
             <h2
               className="text-center mb-4"
@@ -616,6 +486,21 @@ export default function SignPairPage() {
                   label: "Quick Compatibility",
                   desc: "Pick two signs for a fast reading",
                 },
+                {
+                  href: "/moon-sign-compatibility" as const,
+                  label: "Moon Sign Match",
+                  desc: "Emotional needs after the first months",
+                },
+                {
+                  href: "/venus-sign-calculator" as const,
+                  label: "Venus Sign Calculator",
+                  desc: "Love style beyond the Sun",
+                },
+                {
+                  href: "/marriage-compatibility" as const,
+                  label: "Marriage Compatibility",
+                  desc: "Long-term partnership indicators",
+                },
               ].map((tool) => (
                 <Link
                   key={tool.href}
@@ -633,8 +518,7 @@ export default function SignPairPage() {
           </Container>
         </section>
 
-        {/* FAQ */}
-        <section className="py-16 bg-[var(--color-bg-alt)]">
+        <section className="py-16">
           <Container size="standard">
             <h2
               className="text-center mb-10"
@@ -644,11 +528,11 @@ export default function SignPairPage() {
                 fontWeight: 500,
               }}
             >
-              Frequently Asked Questions
+              FAQ
             </h2>
             <div className="max-w-2xl mx-auto space-y-6">
-              {faqItems.map((faq, i) => (
-                <Card key={i} variant="default" padding="lg">
+              {faqs.map((faq) => (
+                <Card key={faq.q} variant="default" padding="lg">
                   <h3 className="font-semibold mb-2">{faq.q}</h3>
                   <p className="text-sm text-[var(--color-muted-fg)] leading-relaxed">
                     {faq.a}
@@ -659,8 +543,7 @@ export default function SignPairPage() {
           </Container>
         </section>
 
-        {/* More pairs */}
-        <section className="py-16">
+        <section className="py-16 bg-[var(--color-bg-alt)]">
           <Container size="standard">
             <h2
               className="text-center mb-10"
@@ -672,8 +555,8 @@ export default function SignPairPage() {
             >
               Explore More {d1.name} Pairings
             </h2>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
-              {otherPairs.map((p) => (
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
+              {relatedSign1.map((p) => (
                 <Link
                   key={p.slug}
                   href={`/compatibility/${p.slug}` as never}
@@ -683,9 +566,36 @@ export default function SignPairPage() {
                 </Link>
               ))}
             </div>
+
+            {!isSameSign && (
+              <>
+                <h2
+                  className="text-center mt-14 mb-10"
+                  style={{
+                    fontFamily: "var(--font-display)",
+                    fontSize: "var(--text-h2)",
+                    fontWeight: 500,
+                  }}
+                >
+                  Explore More {d2.name} Pairings
+                </h2>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 max-w-4xl mx-auto">
+                  {relatedSign2.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/compatibility/${p.slug}` as never}
+                      className="block p-4 rounded-xl border border-[var(--color-border)] hover:border-[var(--cosmic-rose)] transition-colors text-center"
+                    >
+                      <span className="text-sm font-medium">{p.label}</span>
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
+
             <div className="text-center mt-8">
               <Link
-                href="/love-compatibility"
+                href="/compatibility"
                 className="inline-flex items-center gap-2 text-sm font-medium text-[var(--cosmic-rose)] hover:underline"
               >
                 View all 78 zodiac pairs

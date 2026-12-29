@@ -39,7 +39,28 @@
     "tagline": "Written in the Stars. Felt in the Heart.",
     "description": "Discover your cosmic love story through the wisdom of the stars.",
     "composite": "Composite Chart",
-    "kundli": "Kundli Matching"
+    "kundli": "Kundli Matching",
+    "blog": "Blog",
+    "compatibilityGuide": "Compatibility Guide",
+    "loveLanguage": "Love Language",
+    "relationshipPatterns": "Relationship Patterns",
+    "relationshipForecast": "Relationship Forecast",
+    "synastry": "Synastry Chart",
+    "moonPhase": "Moon Phase Soulmate",
+    "marsCompat": "Mars Sign Compatibility",
+    "venusMars": "Venus–Mars Attraction",
+    "weton": "Weton Jodoh",
+    "guides": "Guides",
+    "zodiacCompatGuide": "Zodiac Compatibility Guide",
+    "venusInSignsGuide": "Venus in Signs Guide",
+    "synastryExplained": "Synastry Explained",
+    "moonSignsEmotions": "Moon Signs & Emotions",
+    "marriageAstrology": "Marriage Astrology",
+    "allGuides": "All Guides →",
+    "about": "About",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "contact": "Contact"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Required for accurate results",
     "birthTimeNote": "Without a birth time, Moon sign accuracy may be reduced and Ascendant cannot be calculated.",
     "shareResults": "Share Your Results",
+    "linkCopied": "Link copied to clipboard!",
     "relatedTools": "Explore More Tools",
     "faq": "Frequently Asked Questions",
     "howItWorks": "How It Works",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Switch Language",
     "currentLanguage": "English"
+  },
+  "chrome": {
+    "skipToContent": "Skip to main content",
+    "home": "Home",
+    "breadcrumb": "Breadcrumb",
+    "mainNav": "Main navigation",
+    "mobileNav": "Mobile navigation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "availableLanguages": "Available languages",
+    "needsJavascript": "The calculators on this site need JavaScript. All calculations run in your browser — no data is sent to any server."
+  },
+  "consent": {
+    "ariaLabel": "Cookie consent",
+    "title": "Cookie Preferences",
+    "body": "We use cookies to improve your experience. All astrological calculations stay in your browser — no personal birth data is ever collected or sent to our servers.",
+    "acceptAll": "Accept All",
+    "rejectAll": "Reject All",
+    "customize": "Customize",
+    "hide": "Hide",
+    "necessary": "Necessary",
+    "necessaryBody": "Essential for the site to function. Includes consent preferences and language selection. Cannot be disabled.",
+    "analytics": "Analytics",
+    "analyticsBody": "Helps us understand which pages and tools are used most, so we can improve them. No personal data is collected.",
+    "marketing": "Marketing",
+    "marketingBody": "Used for anonymous attribution to understand how visitors find the site. No personal data is shared with third parties.",
+    "save": "Save Preferences"
   }
 }

@@ -44,7 +44,7 @@ const ATTACHMENT_LABELS: Record<string, string> = {
   "fearful-avoidant": "Fearful-Avoidant",
 };
 
-export function RelationshipPatternAnalyzerCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function RelationshipPatternAnalyzerCalculator() {
   const [birthDetails, setBirthDetails] = useState<Partial<BirthDetails>>({});
   const [result, setResult] = useState<RelationshipPatternResult | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -68,10 +68,11 @@ export function RelationshipPatternAnalyzerCalculator({ educationalContent }: { 
 
   return (
     <CalculatorShell
-      title="Relationship Pattern Analyzer"
+      title="Why the Same Type Repeats"
       subtitle="Patterns · Attachment · Growth"
-      description="Why do you keep attracting the same type? Your Venus, Mars, Moon, and Saturn reveal recurring themes in your love life — the patterns you repeat and the growth they're guiding you toward."
+      description="Why do you keep attracting the same type? Your Venus, Mars, Moon, and Saturn signs reveal recurring themes in your love life — the patterns you repeat and the growth they point toward."
       icon={<Orbit className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       {/* Introduction */}
       <div className="max-w-2xl mx-auto text-center mb-10">
@@ -329,7 +330,7 @@ export function RelationshipPatternAnalyzerCalculator({ educationalContent }: { 
           },
           {
             question: "Why is Saturn included in relationship analysis?",
-            answer: "Saturn represents structure, responsibility, fear, and long-term commitment. In relationships, Saturn shows where you face your deepest fears — fear of rejection, fear of vulnerability, or fear of commitment. Understanding Saturn's role helps identify growth edges.",
+            answer: "Saturn’s element is one of the three attachment weights, alongside Moon and Venus. Saturn in Fire is the only placement that can add a fearful-avoidant weight. Moon–Saturn sign distance can also add guarding, friction, or maturity themes. Houses and nodes are not used.",
           },
           {
             question: "Can I change my relationship patterns?",
@@ -362,7 +363,6 @@ export function RelationshipPatternAnalyzerCalculator({ educationalContent }: { 
           },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

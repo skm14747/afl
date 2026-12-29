@@ -17,7 +17,9 @@ import {
 } from "@/lib/astro-engine";
 import { Compass } from "lucide-react";
 
-export function CompositeChartCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+const COMPOSITE_BODIES = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"] as const;
+
+export function CompositeChartCalculator() {
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
   const [composite, setComposite] = useState<NatalChart | null>(null);
@@ -47,6 +49,7 @@ export function CompositeChartCalculator({ educationalContent }: { educationalCo
       subtitle="The relationship as a chart"
       description="A composite chart is the midpoint of two tropical charts. It describes the relationship itself. The Davison chart appears when both people have a birth time and a city."
       icon={<Compass className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-3xl mx-auto">
         <Card variant="default" padding="lg">
@@ -78,6 +81,48 @@ export function CompositeChartCalculator({ educationalContent }: { educationalCo
               </p>
             )}
           </div>
+          <div className="max-w-3xl mx-auto mt-10 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="border-b border-[var(--color-border-subtle)]">
+                  <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Body</th>
+                  <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Composite midpoint</th>
+                  {davison && <th className="text-left py-2 px-3 text-[var(--color-muted-fg)]">Davison</th>}
+                </tr>
+              </thead>
+              <tbody>
+                {COMPOSITE_BODIES.map((key) => (
+                  <tr key={key} className="border-b border-[var(--color-border-subtle)] last:border-0">
+                    <td className="py-2 px-3 capitalize">{key}</td>
+                    <td className="py-2 px-3">
+                      {composite[key].degree.toFixed(1)}° {composite[key].sign}
+                      {composite[key].retrograde ? " ℞" : ""}
+                    </td>
+                    {davison && (
+                      <td className="py-2 px-3">
+                        {davison[key].degree.toFixed(1)}° {davison[key].sign}
+                      </td>
+                    )}
+                  </tr>
+                ))}
+                {composite.ascendant && (
+                  <tr>
+                    <td className="py-2 px-3">Ascendant</td>
+                    <td className="py-2 px-3">
+                      {composite.ascendant.degree.toFixed(1)}° {composite.ascendant.sign}
+                    </td>
+                    {davison && (
+                      <td className="py-2 px-3">
+                        {davison.ascendant
+                          ? `${davison.ascendant.degree.toFixed(1)}° ${davison.ascendant.sign}`
+                          : "—"}
+                      </td>
+                    )}
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </ResultsSection>
       )}
 
@@ -89,7 +134,15 @@ export function CompositeChartCalculator({ educationalContent }: { educationalCo
           },
           {
             question: "What is a Davison chart?",
-            answer: "The Davison chart is a normal natal chart cast for the midpoint in time and the midpoint in place of the two births.",
+            answer: "The Davison chart is a normal natal chart cast for the midpoint in time and the midpoint in place of the two births. It appears only when both people have a birth time and a city.",
+          },
+          {
+            question: "When does the composite Ascendant appear?",
+            answer: "Only when both natal charts have an Ascendant, which needs birth time and city for both people. Without those inputs the composite planets still calculate, and houses stay off. This page does not print a Midheaven.",
+          },
+          {
+            question: "Why is a composite planet marked retrograde?",
+            answer: "The composite marks a body retrograde when either natal planet was retrograde. The midpoint longitude itself is mathematical; the retrograde flag follows that OR rule.",
           },
         ]}
       />
@@ -100,7 +153,6 @@ export function CompositeChartCalculator({ educationalContent }: { educationalCo
           { title: "Kundli Matching", description: "Vedic marriage match.", href: "/kundli-matching" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

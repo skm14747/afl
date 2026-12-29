@@ -1,13 +1,21 @@
 import { LegalPage } from "@/components/layout/LegalPage";
 import { toolMetadata } from "@/lib/seo";
 
-export const metadata = toolMetadata({
-  title: "Contact",
-  description: "AstrologyForLove does not take chart orders by mail. Questions about a result are answered on the calculator page.",
-  ogTitle: "Contact — AstrologyForLove",
-  ogDescription: "There is no mailing address and no chart-order desk.",
-  href: "/contact",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return toolMetadata({
+    title: "Contact",
+    description: "AstrologyForLove does not take chart orders by mail. Questions about a result are answered on the calculator page.",
+    ogTitle: "Contact — AstrologyForLove",
+    ogDescription: "There is no mailing address and no chart-order desk.",
+    href: "/contact",
+    locale,
+  });
+}
 
 export default function ContactPage() {
   return (

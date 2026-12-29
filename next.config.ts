@@ -32,6 +32,23 @@ const securityHeaders = [
   },
 ];
 
+const BLOG_TO_GUIDE_REDIRECTS: Array<{ blog: string; guide: string }> = [
+  { blog: "zodiac-compatibility-guide", guide: "zodiac-compatibility-guide" },
+  { blog: "venus-in-signs-guide", guide: "venus-in-signs-guide" },
+  { blog: "synastry-explained", guide: "synastry-explained" },
+  { blog: "guna-milan-explained", guide: "guna-milan-explained" },
+  { blog: "twin-flame-astrology", guide: "twin-flame-astrology" },
+  { blog: "moon-signs-emotional-needs", guide: "moon-signs-emotional-needs" },
+  { blog: "composite-vs-synastry", guide: "composite-vs-synastry" },
+  { blog: "breakup-astrology", guide: "breakup-astrology" },
+  { blog: "numerology-love-guide", guide: "numerology-love-guide" },
+  { blog: "moon-phases-love", guide: "moon-phases-love" },
+  { blog: "venus-mars-chemistry", guide: "venus-mars-chemistry" },
+  { blog: "saturn-in-love", guide: "saturn-and-commitment" },
+];
+
+const LOCALE_PREFIXES = "es|fr|de|pt|hi|it|ja|id|ar";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: {
@@ -41,6 +58,27 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  async redirects() {
+    return [
+      {
+        source: "/hi/kundli-matching",
+        destination: "/hi/kundli-milan",
+        permanent: true,
+      },
+      ...BLOG_TO_GUIDE_REDIRECTS.flatMap(({ blog, guide }) => [
+        {
+          source: `/blog/${blog}`,
+          destination: `/guides/${guide}`,
+          permanent: true,
+        },
+        {
+          source: `/:locale(${LOCALE_PREFIXES})/blog/${blog}`,
+          destination: `/:locale/guides/${guide}`,
+          permanent: true,
+        },
+      ]),
+    ];
   },
   async headers() {
     return [

@@ -22,11 +22,7 @@ import { SynastryReport } from "@/components/calculators/SynastryReport";
 import { Link } from "@/i18n/navigation";
 import { Heart, Shield, MessageCircle, Sparkles, AlertTriangle, Star } from "lucide-react";
 
-export function MarriageCompatibilityCalculator({
-  educationalContent,
-}: {
-  educationalContent?: React.ReactNode;
-}) {
+export function MarriageCompatibilityCalculator() {
   const t = useTranslations("marriage");
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
@@ -59,6 +55,7 @@ export function MarriageCompatibilityCalculator({
       subtitle={t("subtitle")}
       description={t("description")}
       icon={<Shield className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -132,6 +129,21 @@ export function MarriageCompatibilityCalculator({
                   </div>
                 );
               })}
+            </div>
+
+            <div className="max-w-2xl mx-auto mb-8 text-sm text-[var(--color-muted-fg)] space-y-2">
+              <p>
+                Saturn (commitment): {chartA.saturn.sign} {chartA.saturn.degree.toFixed(1)}° / {chartB.saturn.sign} {chartB.saturn.degree.toFixed(1)}°.
+              </p>
+              {chartA.houses && chartB.houses ? (
+                <p>
+                  7th house (partnership): Person A {chartA.houses[6]}, Person B {chartB.houses[6]}.
+                </p>
+              ) : (
+                <p>
+                  Add birth time and city for both people to name the 7th house. Saturn signs still calculate from the date.
+                </p>
+              )}
             </div>
 
             {/* Scores */}
@@ -295,7 +307,6 @@ export function MarriageCompatibilityCalculator({
           { title: t("relatedBirthChart"), description: t("relatedBirthChartDesc"), href: "/birth-chart-compatibility" },
         ]}
       />
-      {educationalContent}
     </CalculatorShell>
   );
 }

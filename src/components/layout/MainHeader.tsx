@@ -19,6 +19,7 @@ export function MainHeader({ className, theme = "light" }: MainHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const t = useTranslations("nav");
+  const tChrome = useTranslations("chrome");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -58,7 +59,7 @@ export function MainHeader({ className, theme = "light" }: MainHeaderProps) {
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
+          <nav className="hidden md:flex items-center gap-1" aria-label={tChrome("mainNav")}>
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -87,7 +88,7 @@ export function MainHeader({ className, theme = "light" }: MainHeaderProps) {
               isDarkMode && "text-[var(--moonlight-cream)]"
             )}
             onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={mobileOpen ? tChrome("closeMenu") : tChrome("openMenu")}
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </Button>
@@ -97,7 +98,7 @@ export function MainHeader({ className, theme = "light" }: MainHeaderProps) {
       {mobileOpen && (
         <div className="md:hidden border-t border-[var(--color-border-subtle)] glass">
           <Container>
-            <nav className="flex flex-col py-4 gap-1" aria-label="Mobile navigation">
+            <nav className="flex flex-col py-4 gap-1" aria-label={tChrome("mobileNav")}>
               {navItems.map((item) => (
                 <Link
                   key={item.href}

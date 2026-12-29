@@ -24,7 +24,7 @@ function getDescendant(sign: ZodiacSign): ZodiacSign {
   return ZODIAC_SIGNS[(idx + 6) % 12];
 }
 
-export function RisingSignCompatibilityCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function RisingSignCompatibilityCalculator() {
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
   const [result, setResult] = useState<{
@@ -74,6 +74,7 @@ export function RisingSignCompatibilityCalculator({ educationalContent }: { educ
       subtitle="First Impressions & Partnership"
       description="Your Rising sign (Ascendant) governs first impressions and your approach to partnerships. Compare Ascendants to understand how you appear to each other and your natural partnership style."
       icon={<Sunrise className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <div className="text-xs text-[var(--color-info)] bg-[var(--color-info-bg)] px-4 py-3 rounded-[var(--radius-md)] mb-6">
@@ -125,6 +126,9 @@ export function RisingSignCompatibilityCalculator({ educationalContent }: { educ
                   {result.ascA} Rising
                 </div>
                 <div className="text-xs text-[var(--color-muted-fg)]">
+                  ASC {result.chartA.ascendant?.degree.toFixed(1)}° {result.ascA}
+                </div>
+                <div className="text-xs text-[var(--color-muted-fg)]">
                   Descendant: {result.descA}
                 </div>
               </Card>
@@ -135,6 +139,9 @@ export function RisingSignCompatibilityCalculator({ educationalContent }: { educ
                 </div>
                 <div className="font-semibold mb-1" style={{ fontFamily: "var(--font-display)" }}>
                   {result.ascB} Rising
+                </div>
+                <div className="text-xs text-[var(--color-muted-fg)]">
+                  ASC {result.chartB.ascendant?.degree.toFixed(1)}° {result.ascB}
                 </div>
                 <div className="text-xs text-[var(--color-muted-fg)]">
                   Descendant: {result.descB}
@@ -175,7 +182,8 @@ export function RisingSignCompatibilityCalculator({ educationalContent }: { educ
         items={[
           { question: "What is a Rising sign?", answer: "Your Rising sign (Ascendant) is the zodiac sign that was on the eastern horizon at your exact time and place of birth. It shapes your outward personality, appearance, and how others perceive you." },
           { question: "What is the Descendant?", answer: "The Descendant is the sign directly opposite your Ascendant. It represents the qualities you seek in partnerships and long-term relationships — often qualities that complement your own." },
-          { question: "Why is birth time so important?", answer: "The Ascendant changes sign approximately every 2 hours. Even a 30-minute difference can change your Rising sign, which is why accurate birth time is essential for this calculation." },
+          { question: "Why is birth time so important?", answer: "The Ascendant changes sign approximately every 2 hours. Even a 30-minute difference can change your Rising sign, which is why accurate birth time is essential for this calculation. This form will not run without time and city." },
+          { question: "How is the Rising compatibility score calculated?", answer: "The two Rising signs use the same sign-distance lookup as Love Compatibility, including the +5 same-element and +3 complementary-element bonuses. The score uses signs, not Ascendant degrees. First-impression copy uses 70 and 50 as wording cuts." },
         ]}
       />
 
@@ -186,7 +194,6 @@ export function RisingSignCompatibilityCalculator({ educationalContent }: { educ
           { title: "Venus Sign Calculator", description: "Your love planet.", href: "/venus-sign-calculator" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

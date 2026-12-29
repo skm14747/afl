@@ -39,7 +39,28 @@
     "tagline": "Écrit dans les Étoiles. Ressenti dans le Cœur.",
     "description": "Découvrez votre histoire d'amour cosmique à travers la sagesse des étoiles.",
     "composite": "Thème composite",
-    "kundli": "Matching kundli"
+    "kundli": "Matching kundli",
+    "blog": "Blog",
+    "compatibilityGuide": "Guide de Compatibilité",
+    "loveLanguage": "Langage de l'Amour",
+    "relationshipPatterns": "Schémas Relationnels",
+    "relationshipForecast": "Prévisions Relationnelles",
+    "synastry": "Carte de Synastrie",
+    "moonPhase": "Âme Sœur par Phase Lunaire",
+    "marsCompat": "Compatibilité Signe Mars",
+    "venusMars": "Attraction Vénus–Mars",
+    "weton": "Weton Jodoh",
+    "guides": "Guides",
+    "zodiacCompatGuide": "Guide de Compatibilité Zodiacale",
+    "venusInSignsGuide": "Guide de Vénus dans les Signes",
+    "synastryExplained": "La Synastrie Expliquée",
+    "moonSignsEmotions": "Signes Lunaires et Émotions",
+    "marriageAstrology": "Astrologie du Mariage",
+    "allGuides": "Tous les Guides →",
+    "about": "À propos",
+    "privacy": "Confidentialité",
+    "terms": "Conditions",
+    "contact": "Contact"
   },
   "home": {
     "heroTitle": "AstrologyForLove",
@@ -98,6 +119,7 @@
     "required": "Requis pour des résultats précis",
     "birthTimeNote": "Sans heure de naissance, la précision du signe lunaire peut être réduite et l'Ascendant ne peut pas être calculé.",
     "shareResults": "Partagez vos Résultats",
+    "linkCopied": "Lien copié dans le presse-papiers !",
     "relatedTools": "Explorez Plus d'Outils",
     "faq": "Questions Fréquentes",
     "howItWorks": "Comment ça Marche",
@@ -170,5 +192,32 @@
   "language": {
     "switchLanguage": "Changer de Langue",
     "currentLanguage": "Français"
+  },
+  "chrome": {
+    "skipToContent": "Aller au contenu principal",
+    "home": "Accueil",
+    "breadcrumb": "Fil d'Ariane",
+    "mainNav": "Navigation principale",
+    "mobileNav": "Navigation mobile",
+    "openMenu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu",
+    "availableLanguages": "Langues disponibles",
+    "needsJavascript": "Les calculateurs de ce site nécessitent JavaScript. Tous les calculs s'exécutent dans votre navigateur — aucune donnée n'est envoyée à un serveur."
+  },
+  "consent": {
+    "ariaLabel": "Consentement aux cookies",
+    "title": "Préférences de cookies",
+    "body": "Nous utilisons des cookies pour améliorer votre expérience. Tous les calculs astrologiques restent dans votre navigateur — aucune donnée de naissance n'est collectée ni envoyée à nos serveurs.",
+    "acceptAll": "Tout accepter",
+    "rejectAll": "Tout refuser",
+    "customize": "Personnaliser",
+    "hide": "Masquer",
+    "necessary": "Nécessaires",
+    "necessaryBody": "Indispensables au fonctionnement du site. Incluent les préférences de consentement et le choix de langue. Elles ne peuvent pas être désactivées.",
+    "analytics": "Analytique",
+    "analyticsBody": "Nous aide à comprendre quelles pages et quels outils sont les plus utilisés, afin de les améliorer. Aucune donnée personnelle n'est collectée.",
+    "marketing": "Marketing",
+    "marketingBody": "Utilisé pour une attribution anonyme afin de comprendre comment les visiteurs trouvent le site. Aucune donnée personnelle n'est partagée avec des tiers.",
+    "save": "Enregistrer les préférences"
   }
 }

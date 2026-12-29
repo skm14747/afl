@@ -30,7 +30,7 @@ const THEME_LINE: Record<ForecastWindow["theme"], string> = {
   ease: "The month has more room.",
 };
 
-export function RelationshipForecastCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function RelationshipForecastCalculator() {
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
   const [score, setScore] = useState<CompatibilityResult | null>(null);
@@ -67,6 +67,7 @@ export function RelationshipForecastCalculator({ educationalContent }: { educati
       subtitle="Two people, the year ahead"
       description="A compatibility score for how these two charts meet, then the dated stretches of the next 12 months. These are planning markers, not a promise that you will marry, stay, or split."
       icon={<CalendarDays className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <p className="text-[var(--color-muted-fg)] leading-relaxed">
@@ -192,7 +193,6 @@ export function RelationshipForecastCalculator({ educationalContent }: { educati
           { title: "Marriage Compatibility", description: "A long-term reading of both charts.", href: "/marriage-compatibility" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

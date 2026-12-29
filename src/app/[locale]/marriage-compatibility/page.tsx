@@ -1,11 +1,12 @@
 import { MarriageCompatibilityCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { marriageEducation } from "./education";
 
 export default function MarriageCompatibilityPage() {
   return (
-    <MarriageCompatibilityCalculator
-      educationalContent={<EducationalSections content={marriageEducation} />}
-    />
+    <>
+      <MarriageCompatibilityCalculator />
+      <ToolEducationFooter content={marriageEducation} />
+    </>
   );
 }

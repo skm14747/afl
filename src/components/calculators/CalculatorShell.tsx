@@ -8,6 +8,7 @@ import { Sparkles, ChevronRight } from "lucide-react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { CosmicHeartBackground } from "@/components/cosmic/CosmicHeartBackground";
 import { JsonLd, FAQJsonLd, HowToJsonLd } from "@/components/seo/JsonLd";
+import { useTranslations } from "next-intl";
 
 const SITE = "https://www.astrologyforlove.com";
 
@@ -30,6 +31,8 @@ interface CalculatorShellProps {
   icon?: React.ReactNode;
   faqs?: FaqItem[];
   howTo?: HowToItem;
+  /** When false, the page owns the footer so server-rendered education can sit after the tool. */
+  showFooter?: boolean;
 }
 
 export function CalculatorShell({
@@ -40,9 +43,12 @@ export function CalculatorShell({
   icon,
   faqs,
   howTo,
+  showFooter = true,
 }: CalculatorShellProps) {
   const pathname = usePathname();
   const pageUrl = `${SITE}${pathname}`;
+  const tChrome = useTranslations("chrome");
+  const tCalc = useTranslations("calc");
 
   return (
     <>
@@ -51,7 +57,7 @@ export function CalculatorShell({
           "@context": "https://schema.org",
           "@type": "BreadcrumbList",
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: "Home", item: SITE },
+            { "@type": "ListItem", position: 1, name: tChrome("home"), item: SITE },
             { "@type": "ListItem", position: 2, name: title, item: pageUrl },
           ],
         }}
@@ -78,9 +84,9 @@ export function CalculatorShell({
           <CosmicHeartBackground intensity="quiet" heart="corner" />
           <Container size="standard" className="relative">
             {/* Breadcrumbs */}
-            <nav className="flex items-center gap-1.5 text-xs text-[var(--neutral-400)] mb-8" aria-label="Breadcrumb">
+            <nav className="flex items-center gap-1.5 text-xs text-[var(--neutral-400)] mb-8" aria-label={tChrome("breadcrumb")}>
               <Link href="/" className="hover:text-[var(--cosmic-rose)] transition-colors">
-                Home
+                {tChrome("home")}
               </Link>
               <ChevronRight className="w-3 h-3" />
               <span className="text-[var(--cosmic-rose)]">{title}</span>
@@ -132,7 +138,7 @@ export function CalculatorShell({
                   fontWeight: 500,
                 }}
               >
-                Frequently Asked Questions
+                {tCalc("faq")}
               </h2>
               <div className="space-y-3">
                 {faqs.map((faq) => (
@@ -153,7 +159,7 @@ export function CalculatorShell({
           )}
         </Container>
       </main>
-      <Footer />
+      {showFooter ? <Footer /> : null}
     </>
   );
 }

@@ -18,7 +18,7 @@ import {
 import { SynastryReport } from "@/components/calculators/SynastryReport";
 import { RotateCcw, Heart, MessageCircle, AlertTriangle, Eye, Sparkles } from "lucide-react";
 
-export function ExCompatibilityCalculator({ educationalContent }: { educationalContent?: React.ReactNode }) {
+export function ExCompatibilityCalculator() {
   const [personA, setPersonA] = useState<Partial<BirthDetails>>({});
   const [personB, setPersonB] = useState<Partial<BirthDetails>>({});
   const [result, setResult] = useState<{ chartA: NatalChart; chartB: NatalChart; compat: CompatibilityResult } | null>(null);
@@ -42,6 +42,7 @@ export function ExCompatibilityCalculator({ educationalContent }: { educationalC
       subtitle="Reflective Insights"
       description="Understand the astrological dynamics of a past relationship. This tool offers reflective insights — not predictions about whether a relationship will reignite."
       icon={<RotateCcw className="w-8 h-8 text-[var(--champagne-gold)]" />}
+      showFooter={false}
     >
       <div className="max-w-2xl mx-auto text-center mb-10">
         <div className="text-xs text-[var(--color-info)] bg-[var(--color-info-bg)] px-4 py-3 rounded-[var(--radius-md)] mb-6">
@@ -161,6 +162,7 @@ export function ExCompatibilityCalculator({ educationalContent }: { educationalC
           { question: "Can astrology tell me if my ex will come back?", answer: "No. Astrology reveals dynamics and patterns in a relationship, but cannot predict future human decisions. This tool is designed for self-reflection, not prediction." },
           { question: "Why analyze a past relationship?", answer: "Understanding what worked and what didn't — through an astrological lens — can illuminate patterns you bring to all relationships. This self-awareness supports healthier future connections." },
           { question: "Is low compatibility why we broke up?", answer: "Not necessarily. Relationships end for many reasons — timing, life circumstances, communication, personal growth. Astrological compatibility is just one factor among many." },
+          { question: "How are the dimension scores calculated?", answer: "The same chart model as Birth Chart Compatibility: harmony ratio plus Venus–Mars, Moon, Mercury, and Sun bonuses. This page frames those scores as a retrospective. A dimension at 70 or higher uses warmer copy. Nothing here scores reunion chances." },
         ]}
       />
 
@@ -171,7 +173,6 @@ export function ExCompatibilityCalculator({ educationalContent }: { educationalC
           { title: "Venus Sign Calculator", description: "Understand your love language.", href: "/venus-sign-calculator" },
         ]}
       />
-          {educationalContent}
     </CalculatorShell>
   );
 }

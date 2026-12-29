@@ -1,11 +1,12 @@
 import { MoonSignCompatibilityCalculator } from "./Calculator";
-import { EducationalSections } from "@/components/education/EducationalSections";
+import { ToolEducationFooter } from "@/components/education/ToolEducationFooter";
 import { moonSignEducation } from "./education";
 
 export default function MoonSignCompatibilityPage() {
   return (
-    <MoonSignCompatibilityCalculator
-      educationalContent={<EducationalSections content={moonSignEducation} />}
-    />
+    <>
+      <MoonSignCompatibilityCalculator />
+      <ToolEducationFooter content={moonSignEducation} />
+    </>
   );
 }

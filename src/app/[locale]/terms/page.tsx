@@ -1,13 +1,21 @@
 import { LegalPage } from "@/components/layout/LegalPage";
 import { toolMetadata } from "@/lib/seo";
 
-export const metadata = toolMetadata({
-  title: "Terms",
-  description: "AstrologyForLove readings are for reflection. They are not a prediction that two people will marry, stay together, or separate.",
-  ogTitle: "Terms — AstrologyForLove",
-  ogDescription: "Readings are for reflection, not a verdict on a relationship.",
-  href: "/terms",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  return toolMetadata({
+    title: "Terms",
+    description: "AstrologyForLove readings are for reflection. They are not a prediction that two people will marry, stay together, or separate.",
+    ogTitle: "Terms — AstrologyForLove",
+    ogDescription: "Readings are for reflection, not a verdict on a relationship.",
+    href: "/terms",
+    locale,
+  });
+}
 
 export default function TermsPage() {
   return (
