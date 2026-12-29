@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "afl",
+  // Wraps .open-next/worker.js with host rules; see the file for why.
+  "main": "cloudflare/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  // The worker marks workers.dev noindex; switch it off once the domain is attached.
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+    // The default would redirect /google<id>.html to an extensionless URL and
+    // break Search Console file verification.
+    "html_handling": "none"
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "afl" }],
+  "observability": { "enabled": true, "head_sampling_rate": 0.1 }
+}

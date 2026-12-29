@@ -1,0 +1,10 @@
+# Static files are served without running the worker, so next.config.ts headers
+# do not reach them.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=63072000
+
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable

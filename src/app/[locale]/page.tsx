@@ -36,7 +36,6 @@ import { buildHreflangLanguages } from "@/lib/seo";
 import { setRequestLocale } from "next-intl/server";
 
 /** Page component reads params for setRequestLocale + JSON-LD canonical. */
-export const instant = false;
 
 const SITE = "https://www.astrologyforlove.com";
 

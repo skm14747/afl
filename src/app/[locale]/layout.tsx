@@ -1,7 +1,7 @@
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Script from "next/script";
-import { headers } from "next/headers";
+import { translatedRoutes } from "@/i18n/translated-routes";
 import { notFound } from "next/navigation";
 import { Cormorant_Garamond, DM_Sans, Noto_Sans_Devanagari, Noto_Sans_JP, Noto_Sans_Arabic } from "next/font/google";
 import { locales, isPublishedLocale, isRtl, type Locale } from "@/i18n/locales";
@@ -10,7 +10,6 @@ import { OrganizationJsonLd, SoftwareApplicationJsonLd, WebSiteJsonLd } from "@/
 import { ConsentBanner } from "@/components/ui/ConsentBanner";
 
 /** Root locale layout must read params for <html lang>, dir, fonts, and i18n messages. */
-export const instant = false;
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-cormorant",
   subsets: ["latin"],
@@ -67,12 +66,9 @@ export default async function LocaleLayout({
   const messages = await getMessages();
   const published = isPublishedLocale(locale);
 
-  // Middleware sets X-Robots-Tag only for draft-locale pages that are NOT
-  // in the translated-route allowlist. If the header is absent and the locale
-  // is not published, the page is an allowlisted translation.
-  const reqHeaders = await headers();
-  const robotsHeader = reqHeaders.get("x-robots-tag");
-  const noindex = !published && robotsHeader?.includes("noindex");
+  // Read from config, not from request headers: headers() would make every page
+  // dynamic. The middleware still sends X-Robots-Tag for single draft routes.
+  const noindex = !published && !translatedRoutes[locale as Locale]?.size;
   // For allowlisted translated pages, use the actual locale as lang.
   const htmlLang = published || (!published && !noindex) ? locale : "en";
   const rtl = (published || !noindex) && isRtl(locale as Locale);
