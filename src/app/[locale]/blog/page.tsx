@@ -5,6 +5,7 @@ import { Container } from "@/components/layout/Container";
 import { Link } from "@/i18n/navigation";
 import { ChevronRight, BookOpen, Calendar } from "lucide-react";
 import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
 import { buildHreflangLanguages } from "@/lib/seo";
 
 const SITE = "https://www.astrologyforlove.com";
@@ -34,7 +35,16 @@ const CATEGORY_LABELS: Record<string, string> = {
   "how-to": "How-To",
 };
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  // Keeps the page prerendered. Posts are read from disk, which only exists at
+  // build time: rendered per request on Workers, the list would be empty.
+  const { locale } = await params;
+  setRequestLocale(locale);
+
   const posts = getAllPosts();
 
   return (
